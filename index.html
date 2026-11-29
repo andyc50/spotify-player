@@ -2,60 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hockey Game Music Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigonish Bulldogs Game Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1622;--panel:#122235;--line:#22405e;--ice:#9fd8ff;--red:#e63946;--gold:#ffc53d;--text:#eaf4ff;--muted:#8aa3bd}
+:root{--bg:#0b1622;--panel:#122235;--line:#22405e;--accent:#e63946;--accent2:#9fd8ff;--on-accent:#ffffff;--gold:#ffc53d;--text:#eaf4ff;--muted:#8aa3bd}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#18344f,var(--bg) 60%);color:var(--text);min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line)}
-h1{font-size:20px;margin:0}
-h1 span{color:var(--red)}
-main{max-width:960px;margin:0 auto;padding:24px;display:grid;gap:20px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at top,color-mix(in srgb,var(--accent) 28%,var(--bg)),var(--bg) 60%);background-attachment:fixed;color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 24px;border-bottom:3px solid var(--accent);background:rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+#logo{height:64px;width:auto;max-width:140px;object-fit:contain}
+.brand h1{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:700;font-size:26px;letter-spacing:1px;margin:0;text-transform:uppercase;line-height:1.05}
+.brand h1 span{display:block;color:var(--accent2);font-size:14px;letter-spacing:3px;font-weight:500}
+main{max-width:1040px;margin:0 auto;padding:24px;display:grid;gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-h3{margin:0 0 12px}
-button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 16px;background:var(--line);color:var(--text)}
-button:hover{filter:brightness(1.15)}
+h3{margin:0 0 12px;font-family:Oswald,Impact,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+button,.filebtn{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 16px;background:var(--line);color:var(--text)}
+button:hover,.filebtn:hover{filter:brightness(1.15)}
 button:disabled{opacity:.4;cursor:not-allowed}
-button.primary{background:var(--red);font-weight:700}
-button.ghost{background:transparent;border:1px solid var(--line)}
+button.primary{background:var(--accent);color:var(--on-accent);font-weight:700}
+button.ghost,.filebtn{background:transparent;border:1px solid var(--line);color:var(--text)}
+.filebtn{position:relative;display:inline-block}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 input:not([type]),input[type=text],select{font:inherit;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;flex:1;min-width:0}
-a{color:var(--ice)}
+input[type=color]{width:48px;height:38px;border:1px solid var(--line);border-radius:8px;background:#0b1622;padding:2px;cursor:pointer}
+a{color:var(--accent2)}
 code{background:#0b1622;padding:2px 6px;border-radius:6px;word-break:break-all}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .between{justify-content:space-between}
 .muted{color:var(--muted);font-size:13px;line-height:1.5}
+summary{cursor:pointer;font-family:Oswald,Impact,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:17px}
 #nowrap{display:flex;align-items:center;gap:16px}
 #art{width:80px;height:80px;border-radius:10px;background:#0b1622;object-fit:cover;flex:none}
 .meta{min-width:0;flex:1}
 #title{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #artist{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:6px;background:#0b1622;border-radius:3px;overflow:hidden;margin-top:14px}
-#progress{height:100%;width:0;background:var(--ice)}
+#progress{height:100%;width:0;background:var(--accent2)}
 #playBtn{min-width:64px;font-size:18px}
-.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.pad{background:#0f1d2e;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:130px}
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pad{background:#0f1d2e;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px;min-height:170px;min-width:0}
+.pad.hot{border-top-color:var(--accent2)}
 .pad.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
-.pad .label{font-size:17px;font-weight:800;letter-spacing:.5px}
-.pad.goal .label{color:var(--red)}
-.pad .track{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pad.empty .track{font-style:italic}
-.pad .btns{margin-top:auto;display:flex;gap:8px}
+.pad .label{font-family:Oswald,Impact,sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;line-height:1.1}
+.pad .label small{color:var(--muted);font-size:13px;font-weight:500;margin-left:6px}
+.pad .sub{font-size:11px;color:var(--muted)}
+.pad .track{font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pad .start{font-size:12px;color:var(--accent2);font-variant-numeric:tabular-nums}
+.pad .btns{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px}
 .pad .btns button{padding:7px 12px;font-size:14px}
 .results{display:grid;gap:6px;margin-top:12px}
 .result{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:#0b1622;cursor:pointer;min-width:0}
-.result:hover{outline:1px solid var(--ice)}
+.result:hover{outline:1px solid var(--accent2)}
+.result.current{outline:2px solid var(--gold)}
 .result img{width:40px;height:40px;border-radius:6px;flex:none;background:#122235}
 .result div{min-width:0}
 .result b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.result small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.result small{color:var(--muted);display:block;line-height:1.4}
+.result button{flex:none;padding:6px 10px}
 #status{font-size:13px;color:var(--gold);min-height:18px;padding:0 4px}
 .hidden{display:none !important}
 </style>
 </head>
 <body>
 <header>
-  <h1>🏒 Hockey <span>Game</span> Player</h1>
+  <div class="brand">
+    <img id="logo" class="hidden" alt="Antigonish Bulldogs logo">
+    <h1>Antigonish Bulldogs<span>Game Night Music</span></h1>
+  </div>
   <div class="row">
     <span id="acct" class="muted"></span>
     <button class="ghost hidden" id="logoutBtn">Log out</button>
@@ -78,7 +94,7 @@ code{background:#0b1622;padding:2px 6px;border-radius:6px;word-break:break-all}
 
   <section class="card hidden" id="deviceCard">
     <h3>Playback device</h3>
-    <p class="muted">Open the Spotify app on your iPad and play anything once so it shows up here. Then pick it and press Use. Cues and controls will play on that device.</p>
+    <p class="muted">Open the Spotify app on the device that plays through the arena speakers and play anything once so it shows up here. Then pick it and press Use.</p>
     <div class="row" style="margin-top:12px">
       <select id="devices"><option>Press Refresh to find devices</option></select>
       <button id="refreshDevices">Refresh</button>
@@ -107,54 +123,408 @@ code{background:#0b1622;padding:2px 6px;border-radius:6px;word-break:break-all}
   <section class="card hidden" id="padsCard">
     <h3>Game cues</h3>
     <div class="pads" id="pads"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="resetBtn">Reset pads to the first song in each category</button>
+    </div>
     <p class="muted" style="margin-top:12px">
-      Keys (on a keyboard): <b>1–6</b> fire a cue · <b>Space</b> play/pause · <b>N</b> next · <b>P</b> previous · <b>R</b> resume.
-      Firing a cue saves whatever was playing so <b>R</b> can bring it back. Volume: use the iPad's volume buttons.
+      Keys: <b>1–8</b> fire a cue · <b>Space</b> play/pause · <b>N</b> next · <b>P</b> previous · <b>R</b> resume.
+      Warmup and Zamboni play their whole list in order. Every other pad plays one song from its start point.
+      Firing a cue saves what was playing so <b>R</b> can bring it back. Volume: use the device's volume buttons.
     </p>
   </section>
 
   <section class="card hidden" id="assignCard">
     <div class="row between">
-      <h3 id="assignTitle">Set cue</h3>
+      <h3 id="assignTitle">Choose song</h3>
       <button class="ghost" id="closeAssign">Close</button>
     </div>
-    <div class="row">
+    <p class="muted" id="assignNote"></p>
+    <div class="muted">Click a song to use it, ▶ to hear it from its start point, ⏱ to save where it's playing now as its start point.</div>
+    <div class="results" id="suggestions"></div>
+    <div class="muted" style="margin-top:18px">Or search Spotify for any song, or paste a Spotify link:</div>
+    <div class="row" style="margin-top:8px">
       <input type="text" id="q" placeholder="Search a song, or paste a Spotify track / playlist / album link">
       <button id="searchBtn">Search</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="muted">Start at (seconds) for a searched song:</span>
+      <input type="text" id="startAt" value="0" style="flex:0 0 90px">
     </div>
     <div class="results" id="results"></div>
   </section>
 
   <div id="status"></div>
+
+  <details class="card" id="lookCard">
+    <summary>Team look</summary>
+    <div class="row" style="margin-top:14px">
+      <span class="muted">Logo:</span>
+      <label class="filebtn">Choose logo file<input type="file" id="logoFile" accept="image/*"></label>
+      <button class="ghost" id="logoReset">Remove</button>
+    </div>
+    <p class="muted">Or put the logo in the same folder as this page, named <code>logo.png</code>. Choosing a logo also takes the team colours from it.</p>
+    <div class="row">
+      <span class="muted">Main colour</span><input type="color" id="accentPick">
+      <span class="muted">Second colour</span><input type="color" id="accent2Pick">
+      <button class="ghost" id="logoColorsBtn">Use logo colours</button>
+      <button class="ghost" id="themeReset">Default colours</button>
+    </div>
+  </details>
 </main>
 
 <script>
 const SCOPES = ['user-read-playback-state','user-modify-playback-state','user-read-currently-playing','user-read-private','user-read-email'];
 const REDIRECT = location.origin + location.pathname;
-const CUES = [
-  {id:'goal',    label:'GOAL',         key:'1', cls:'goal'},
-  {id:'penalty', label:'PENALTY',      key:'2'},
-  {id:'period',  label:'PERIOD START', key:'3'},
-  {id:'timeout', label:'TIMEOUT',      key:'4'},
-  {id:'hype',    label:'HYPE',         key:'5'},
-  {id:'final',   label:'FINAL',        key:'6'}
+
+const CATS = [
+ {
+  "id": "warmup",
+  "label": "WARMUP",
+  "mode": "list",
+  "key": "1",
+  "sub": "High-Energy Pacing",
+  "note": "Since warmups run 10–15 minutes, start all warmup tracks at 0:00 to let the rhythm build."
+ },
+ {
+  "id": "period",
+  "label": "PERIOD START",
+  "mode": "single",
+  "key": "2",
+  "sub": "Faceoff Buildup",
+  "note": ""
+ },
+ {
+  "id": "powerplay",
+  "label": "POWER PLAY",
+  "mode": "single",
+  "key": "3",
+  "sub": "Urgency & Pressure",
+  "note": ""
+ },
+ {
+  "id": "penalty",
+  "label": "PENALTY",
+  "mode": "single",
+  "key": "4",
+  "sub": "Visitor Chirps & Box Walks",
+  "note": ""
+ },
+ {
+  "id": "timeout",
+  "label": "TIMEOUT",
+  "mode": "single",
+  "key": "5",
+  "sub": "Crowd Singalongs & Breath Catchers",
+  "note": ""
+ },
+ {
+  "id": "hype",
+  "label": "HYPE",
+  "mode": "single",
+  "hot": true,
+  "key": "6",
+  "sub": "Big Hits, Fights & Massive Saves",
+  "note": ""
+ },
+ {
+  "id": "final2",
+  "label": "FINAL 2 MIN",
+  "mode": "single",
+  "hot": true,
+  "key": "7",
+  "sub": "Crunch Time",
+  "note": ""
+ },
+ {
+  "id": "zamboni",
+  "label": "ZAMBONI",
+  "mode": "list",
+  "key": "8",
+  "sub": "Intermission Cruise & Fun Vibes",
+  "note": "Start all Zamboni tracks at 0:00 to give fans a relaxed, upbeat soundtrack while the ice is resurfaced."
+ }
 ];
+
+const SONGS = {
+  warmup: [
+    {"t":"Panama","a":"Van Halen","era":"80s","start":0,"n":""},
+    {"t":"Back in Black","a":"AC/DC","era":"80s","start":0,"n":""},
+    {"t":"Welcome to the Jungle","a":"Guns N' Roses","era":"80s","start":0,"n":""},
+    {"t":"Shoot to Thrill","a":"AC/DC","era":"80s","start":0,"n":""},
+    {"t":"Crazy Train","a":"Ozzy Osbourne","era":"80s","start":0,"n":""},
+    {"t":"Rock You Like a Hurricane","a":"Scorpions","era":"80s","start":0,"n":""},
+    {"t":"Round and Round","a":"Ratt","era":"80s","start":0,"n":""},
+    {"t":"Dr. Feelgood","a":"Mötley Crüe","era":"80s","start":0,"n":""},
+    {"t":"Hot for Teacher","a":"Van Halen","era":"80s","start":0,"n":""},
+    {"t":"We're Not Gonna Take It","a":"Twisted Sister","era":"80s","start":0,"n":""},
+    {"t":"Legends Are Made","a":"Sam Tinnesz","era":"Modern","start":0,"n":""},
+    {"t":"Can't Hold Us","a":"Macklemore & Ryan Lewis","era":"Modern","start":0,"n":""},
+    {"t":"Power","a":"Kanye West","era":"Modern","start":0,"n":""},
+    {"t":"Seven Nation Army","a":"The White Stripes","era":"Modern","start":0,"n":""},
+    {"t":"Uprising","a":"Muse","era":"Modern","start":0,"n":""},
+    {"t":"Knocking at the Door","a":"Arkells","era":"Modern","start":0,"n":""},
+    {"t":"Gold on the Ceiling","a":"The Black Keys","era":"Modern","start":0,"n":""},
+    {"t":"The Phoenix","a":"Fall Out Boy","era":"Modern","start":0,"n":""},
+    {"t":"Monster","a":"Skillet","era":"Modern","start":0,"n":""},
+    {"t":"Run This Town","a":"Jay-Z, Rihanna, Kanye West","era":"Modern","start":0,"n":""}
+  ],
+  period: [
+    {"t":"Thunderstruck","a":"AC/DC","era":"80s","start":0,"n":"Iconic intro riff; fade on puck drop"},
+    {"t":"Sirius","a":"The Alan Parsons Project","era":"80s","start":0,"n":"Classic stadium intro build"},
+    {"t":"For Whom the Bell Tolls","a":"Metallica","era":"80s","start":35,"n":"Heavy bass & guitar drop"},
+    {"t":"Eminence Front","a":"The Who","era":"80s","start":0,"n":"Driving synth groove"},
+    {"t":"Jump","a":"Van Halen","era":"80s","start":0,"n":"Immediate synth riff"},
+    {"t":"Money for Nothing","a":"Dire Straits","era":"80s","start":95,"n":"Iconic guitar riff kick-in"},
+    {"t":"Start Me Up","a":"The Rolling Stones","era":"80s","start":0,"n":"Instant guitar hook"},
+    {"t":"Sharp Dressed Man","a":"ZZ Top","era":"80s","start":0,"n":"Steady, swaggering beat"},
+    {"t":"Hells Bells","a":"AC/DC","era":"80s","start":40,"n":"Guitar riff right after the bells"},
+    {"t":"Separate Ways","a":"Journey","era":"80s","start":0,"n":"Immediate driving synth"},
+    {"t":"Can't Hold Us","a":"Macklemore & Ryan Lewis","era":"Modern","start":44,"n":"High-energy beat drop"},
+    {"t":"Levels","a":"Avicii","era":"Modern","start":0,"n":"Upbeat arena synth"},
+    {"t":"Tsunami","a":"DVBBS & Borgeous","era":"Modern","start":45,"n":"Massive festival drop"},
+    {"t":"Sandstorm","a":"Darude","era":"Modern","start":28,"n":"Classic hockey synth rush"},
+    {"t":"kernkraft 400","a":"Zombie Nation","era":"Modern","start":48,"n":"Chant-along stadium riff"},
+    {"t":"Bangarang","a":"Skrillex","era":"Modern","start":0,"n":"Instant high-octane energy"},
+    {"t":"Blinding Lights","a":"The Weeknd","era":"Modern","start":13,"n":"Synth hook drop"},
+    {"t":"Sicko Mode","a":"Travis Scott","era":"Modern","start":60,"n":"Beat switch drop"},
+    {"t":"All I Do Is Win","a":"DJ Khaled","era":"Modern","start":16,"n":"First chorus"},
+    {"t":"Stronger","a":"Kanye West","era":"Modern","start":38,"n":"First chorus beat"}
+  ],
+  powerplay: [
+    {"t":"Crazy Train","a":"Ozzy Osbourne","era":"80s","start":18,"n":"Riff right after \"All aboard!\""},
+    {"t":"Master of Puppets","a":"Metallica","era":"80s","start":0,"n":"Aggressive opening thrash"},
+    {"t":"You Shook Me All Night Long","a":"AC/DC","era":"80s","start":41,"n":"First chorus"},
+    {"t":"Tom Sawyer","a":"Rush","era":"80s","start":0,"n":"Heavy synth & drum punch"},
+    {"t":"Working for the Weekend","a":"Loverboy","era":"80s","start":0,"n":"Immediate cowbell & riff"},
+    {"t":"Shout at the Devil","a":"Mötley Crüe","era":"80s","start":20,"n":"Main guitar riff"},
+    {"t":"Burning Heart","a":"Survivor","era":"80s","start":0,"n":"Driving Rocky IV rhythm"},
+    {"t":"No One Like You","a":"Scorpions","era":"80s","start":52,"n":"Chorus drop"},
+    {"t":"Highway to Hell","a":"AC/DC","era":"80s","start":0,"n":"Instant chord hits"},
+    {"t":"Barracuda","a":"Heart","era":"80s","start":0,"n":"Relentless galloping riff"},
+    {"t":"Believer","a":"Imagine Dragons","era":"Modern","start":35,"n":"Heavy percussion chorus"},
+    {"t":"Burn It to the Ground","a":"Nickelback","era":"Modern","start":0,"n":"Immediate heavy guitar"},
+    {"t":"Tick Tick Boom","a":"The Hives","era":"Modern","start":0,"n":"Fast punk-rock energy"},
+    {"t":"Animal I Have Become","a":"Three Days Grace","era":"Modern","start":0,"n":"Driving bassline"},
+    {"t":"Centuries","a":"Fall Out Boy","era":"Modern","start":41,"n":"Chorus drop"},
+    {"t":"Natural","a":"Imagine Dragons","era":"Modern","start":45,"n":"First chorus"},
+    {"t":"My Songs Know What You Did...","a":"Fall Out Boy","era":"Modern","start":25,"n":"\"Light 'em up\" chorus"},
+    {"t":"Howlin' for You","a":"The Black Keys","era":"Modern","start":0,"n":"Immediate stomp-clap groove"},
+    {"t":"Joker and the Thief","a":"Wolfmother","era":"Modern","start":34,"n":"Main heavy riff"},
+    {"t":"Take Me Out","a":"Franz Ferdinand","era":"Modern","start":55,"n":"Tempo switch into main riff"}
+  ],
+  penalty: [
+    {"t":"Breaking the Law","a":"Judas Priest","era":"80s","start":0,"n":"Instant riff & title lyric"},
+    {"t":"Another One Bites the Dust","a":"Queen","era":"80s","start":0,"n":"Classic bassline chirp"},
+    {"t":"Should I Stay or Should I Go","a":"The Clash","era":"80s","start":0,"n":"Opening guitar riff"},
+    {"t":"Bad to the Bone","a":"George Thorogood","era":"80s","start":0,"n":"Iconic blues riff"},
+    {"t":"You Give Love a Bad Name","a":"Bon Jovi","era":"80s","start":0,"n":"Acapella chorus opening"},
+    {"t":"Tainted Love","a":"Soft Cell","era":"80s","start":0,"n":"Punchy synth beats"},
+    {"t":"Jailbreak","a":"AC/DC","era":"80s","start":0,"n":"Opening chords"},
+    {"t":"Rebel Yell","a":"Billy Idol","era":"80s","start":0,"n":"Fast opening riff"},
+    {"t":"I Fought the Law","a":"The Clash","era":"80s","start":0,"n":"Immediate chorus"},
+    {"t":"Who Made Who","a":"AC/DC","era":"80s","start":0,"n":"Heavy rhythm"},
+    {"t":"Bad Guy","a":"Billie Eilish","era":"Modern","start":14,"n":"Main bassline drop"},
+    {"t":"Na Na Na","a":"My Chemical Romance","era":"Modern","start":13,"n":"Fast chant chorus"},
+    {"t":"Sorry","a":"Justin Bieber","era":"Modern","start":42,"n":"Chorus drop"},
+    {"t":"Bye Bye Bye","a":"*NSYNC","era":"Modern","start":36,"n":"Main chorus"},
+    {"t":"Lonely Boy","a":"The Black Keys","era":"Modern","start":15,"n":"Main riff drop"},
+    {"t":"Smells Like Teen Spirit","a":"Nirvana","era":"Modern","start":8,"n":"Full band explosion"},
+    {"t":"Sabotage","a":"Beastie Boys","era":"Modern","start":0,"n":"Instant chaotic riff"},
+    {"t":"Bulls on Parade","a":"Rage Against the Machine","era":"Modern","start":18,"n":"Wah-pedal main riff"},
+    {"t":"I Predict a Riot","a":"Kaiser Chiefs","era":"Modern","start":0,"n":"Immediate upbeat guitar"},
+    {"t":"Thnks fr th Mmrs","a":"Fall Out Boy","era":"Modern","start":38,"n":"First chorus"}
+  ],
+  timeout: [
+    {"t":"Don't Stop Believin'","a":"Journey","era":"80s","start":198,"n":"Final chorus singalong"},
+    {"t":"Livin' on a Prayer","a":"Bon Jovi","era":"80s","start":95,"n":"Main chorus (cut audio for crowd)"},
+    {"t":"Sweet Child O' Mine","a":"Guns N' Roses","era":"80s","start":0,"n":"Iconic opening guitar"},
+    {"t":"Take On Me","a":"a-ha","era":"80s","start":53,"n":"High-energy chorus"},
+    {"t":"Africa","a":"Toto","era":"80s","start":78,"n":"Chorus drop"},
+    {"t":"Summer of '69","a":"Bryan Adams","era":"80s","start":48,"n":"First chorus"},
+    {"t":"Jessie's Girl","a":"Rick Springfield","era":"80s","start":32,"n":"First chorus"},
+    {"t":"Pour Some Sugar on Me","a":"Def Leppard","era":"80s","start":53,"n":"Main chorus"},
+    {"t":"I Love Rock 'n' Roll","a":"Joan Jett","era":"80s","start":32,"n":"Chorus drop"},
+    {"t":"Every Rose Has Its Thorn","a":"Poison","era":"80s","start":56,"n":"Singalong chorus"},
+    {"t":"Mr. Brightside","a":"The Killers","era":"Modern","start":48,"n":"Explosive first chorus"},
+    {"t":"Sweet Caroline","a":"Neil Diamond","era":"Modern","start":62,"n":"\"Ba-ba-ba\" chorus build"},
+    {"t":"Seven Nation Army","a":"The White Stripes","era":"Modern","start":45,"n":"Stadium chant section"},
+    {"t":"Hey Ya!","a":"Outkast","era":"Modern","start":44,"n":"Chorus groove"},
+    {"t":"Shut Up and Dance","a":"WALK THE MOON","era":"Modern","start":39,"n":"First chorus"},
+    {"t":"Chelsea Dagger","a":"The Fratellis","era":"Modern","start":13,"n":"\"Da-da-da\" chant riff"},
+    {"t":"All the Small Things","a":"blink-182","era":"Modern","start":44,"n":"\"Na-na-na\" chorus"},
+    {"t":"High Hopes","a":"Panic! At The Disco","era":"Modern","start":26,"n":"Brass chorus drop"},
+    {"t":"Pompeii","a":"Bastille","era":"Modern","start":0,"n":"\"Eh-eh-oh\" chant"},
+    {"t":"Riptide","a":"Vance Joy","era":"Modern","start":42,"n":"Upbeat chorus"}
+  ],
+  hype: [
+    {"t":"Kickstart My Heart","a":"Mötley Crüe","era":"80s","start":15,"n":"Main adrenaline riff"},
+    {"t":"Enter Sandman","a":"Metallica","era":"80s (1991)","start":56,"n":"Heavy main riff drop"},
+    {"t":"Seek & Destroy","a":"Metallica","era":"80s","start":0,"n":"Instant thrash riff"},
+    {"t":"Ace of Spades","a":"Motörhead","era":"80s","start":0,"n":"Relentless speed metal"},
+    {"t":"Painkiller","a":"Judas Priest","era":"80s","start":15,"n":"Screaming guitar riff"},
+    {"t":"Holy Diver","a":"Dio","era":"80s","start":65,"n":"Heavy main riff"},
+    {"t":"T.N.T.","a":"AC/DC","era":"80s","start":0,"n":"\"Oi! Oi! Oi!\" chant"},
+    {"t":"Walk","a":"Pantera","era":"Modern","start":0,"n":"Heavy stomp riff"},
+    {"t":"Raining Blood","a":"Slayer","era":"80s","start":33,"n":"Iconic heavy riff drop"},
+    {"t":"Live Wire","a":"Mötley Crüe","era":"80s","start":18,"n":"Fast opening riff"},
+    {"t":"Till I Collapse","a":"Eminem","era":"Modern","start":55,"n":"First chorus"},
+    {"t":"X Gon' Give It to Ya","a":"DMX","era":"Modern","start":21,"n":"Chorus drop"},
+    {"t":"Chop Suey!","a":"System of a Down","era":"Modern","start":32,"n":"Explosive riff kick-in"},
+    {"t":"Bodies","a":"Drowning Pool","era":"Modern","start":22,"n":"\"Let the bodies hit the floor\""},
+    {"t":"Killing in the Name","a":"Rage Against the Machine","era":"Modern","start":35,"n":"Heavy main groove"},
+    {"t":"Down with the Sickness","a":"Disturbed","era":"Modern","start":32,"n":"\"Ooh-wah-ah-ah-ah\" drop"},
+    {"t":"B.Y.O.B.","a":"System of a Down","era":"Modern","start":16,"n":"Fast heavy riff"},
+    {"t":"HUMBLE.","a":"Kendrick Lamar","era":"Modern","start":13,"n":"Piano & bass drop"},
+    {"t":"DNA.","a":"Kendrick Lamar","era":"Modern","start":0,"n":"Instant hard beat"},
+    {"t":"Ante Up","a":"M.O.P.","era":"Modern","start":10,"n":"Horns & heavy beat"}
+  ],
+  final2: [
+    {"t":"The Final Countdown","a":"Europe","era":"80s","start":14,"n":"Unmistakable synth riff"},
+    {"t":"Eye of the Tiger","a":"Survivor","era":"80s","start":0,"n":"Classic tension chords"},
+    {"t":"Danger Zone","a":"Kenny Loggins","era":"80s","start":15,"n":"Driving bass & guitar"},
+    {"t":"Here I Go Again","a":"Whitesnake","era":"80s","start":52,"n":"Full band chorus drop"},
+    {"t":"Hold the Line","a":"Toto","era":"80s","start":0,"n":"Driving piano chords"},
+    {"t":"We Will Rock You","a":"Queen","era":"80s","start":0,"n":"Stomp-stomp-clap beat"},
+    {"t":"Run to the Hills","a":"Iron Maiden","era":"80s","start":62,"n":"Fast galloping chorus"},
+    {"t":"Cum On Feel the Noize","a":"Quiet Riot","era":"80s","start":35,"n":"Crowd-chant chorus"},
+    {"t":"Rock and Roll All Nite","a":"KISS","era":"80s","start":44,"n":"Chorus drop"},
+    {"t":"Don't Bring Me Down","a":"Electric Light Orchestra","era":"80s","start":0,"n":"Heavy drum & guitar beat"},
+    {"t":"Industry Baby","a":"Lil Nas X & Jack Harlow","era":"Modern","start":35,"n":"Brass horns chorus drop"},
+    {"t":"Lose Yourself","a":"Eminem","era":"Modern","start":53,"n":"Guitar riff & beat kick-in"},
+    {"t":"Remember the Name","a":"Fort Minor","era":"Modern","start":24,"n":"Strings & beat drop"},
+    {"t":"Victory","a":"Puff Daddy & Biggie","era":"Modern","start":32,"n":"Dramatic orchestral drop"},
+    {"t":"Turn Down for What","a":"DJ Snake & Lil Jon","era":"Modern","start":19,"n":"Massive bass drop"},
+    {"t":"Get Ready","a":"2 Unlimited","era":"Modern","start":15,"n":"Classic stadium synth"},
+    {"t":"Uptown Funk","a":"Mark Ronson ft. Bruno Mars","era":"Modern","start":57,"n":"Pre-chorus build into drop"},
+    {"t":"Hall of Fame","a":"The Script","era":"Modern","start":37,"n":"Anthemic chorus"},
+    {"t":"We Own It","a":"2 Chainz & Wiz Khalifa","era":"Modern","start":26,"n":"First chorus"},
+    {"t":"Let's Go","a":"Trick Daddy ft. Lil Jon","era":"Modern","start":22,"n":"Crazy Train sample & chant"}
+  ],
+  zamboni: [
+    {"t":"Centerfold","a":"The J. Geils Band","era":"80s","start":0,"n":""},
+    {"t":"Walking on Sunshine","a":"Katrina & The Waves","era":"80s","start":0,"n":""},
+    {"t":"Footloose","a":"Kenny Loggins","era":"80s","start":0,"n":""},
+    {"t":"Wake Me Up Before You Go-Go","a":"Wham!","era":"80s","start":0,"n":""},
+    {"t":"You Make My Dreams","a":"Hall & Oates","era":"80s","start":0,"n":""},
+    {"t":"1999","a":"Prince","era":"80s","start":0,"n":""},
+    {"t":"Beat It","a":"Michael Jackson","era":"80s","start":0,"n":""},
+    {"t":"Boys of Summer","a":"Don Henley","era":"80s","start":0,"n":""},
+    {"t":"The Hockey Song","a":"Stompin' Tom Connors","era":"80s (Classic)","start":0,"n":""},
+    {"t":"I'm Gonna Be (500 Miles)","a":"The Proclaimers","era":"80s","start":0,"n":""},
+    {"t":"Uptown Funk","a":"Mark Ronson ft. Bruno Mars","era":"Modern","start":0,"n":""},
+    {"t":"Can't Stop the Feeling!","a":"Justin Timberlake","era":"Modern","start":0,"n":""},
+    {"t":"Happy","a":"Pharrell Williams","era":"Modern","start":0,"n":""},
+    {"t":"24K Magic","a":"Bruno Mars","era":"Modern","start":0,"n":""},
+    {"t":"Levitating","a":"Dua Lipa","era":"Modern","start":0,"n":""},
+    {"t":"Cake by the Ocean","a":"DNCE","era":"Modern","start":0,"n":""},
+    {"t":"Moves Like Jagger","a":"Maroon 5","era":"Modern","start":0,"n":""},
+    {"t":"Good Feeling","a":"Flo Rida","era":"Modern","start":0,"n":""},
+    {"t":"Shake It Off","a":"Taylor Swift","era":"Modern","start":0,"n":""},
+    {"t":"I Gotta Feeling","a":"The Black Eyed Peas","era":"Modern","start":0,"n":""}
+  ]
+};
 
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
   del(k){ try { localStorage.removeItem(k); } catch {} }
 };
 const clientId = () => store.get('clientId', '');
-let cues = store.get('cues', {});
+
+let cues = store.get('cues2', {});            // the song chosen for each pad
+let cueStarts = store.get('cueStarts', {});   // your own start points, per category + song
+let trackCache = store.get('trackCache', {}); // song -> Spotify track, so each song is only searched once
 let deviceId = store.get('deviceId', null);
 let deviceName = store.get('deviceName', '');
-let assigningId = null, lastState = null;
+let assigningId = null, lastState = null, activeList = null;
 let duration = 0, position = 0, posAt = 0, paused = true;
 
 function setStatus(msg){ $('status').textContent = msg || ''; }
 async function run(fn){ try { await fn(); } catch (e) { setStatus(e.message || String(e)); } }
+function fmtTime(sec){
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function div(cls, text){ const d = document.createElement('div'); d.className = cls; d.textContent = text || ''; return d; }
+function btn(text, title, fn, cls){
+  const b = document.createElement('button');
+  b.className = cls || 'ghost'; b.textContent = text; if (title) b.title = title;
+  b.onclick = e => { e.stopPropagation(); run(fn); };
+  return b;
+}
+
+/* ---------- Team look ---------- */
+const DEFAULT_THEME = {accent: '#e63946', accent2: '#9fd8ff'};
+let theme = store.get('theme', null);
+function hexToRgb(h){ const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgbToHex(r, g, b){ return '#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); }
+function lum(hex){
+  const [r, g, b] = hexToRgb(hex).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function lighten(hex, minL){
+  let [r, g, b] = hexToRgb(hex), out = hex;
+  for (let i = 0; i < 12 && lum(out) < minL; i++) { r += (255 - r) * 0.2; g += (255 - g) * 0.2; b += (255 - b) * 0.2; out = rgbToHex(r, g, b); }
+  return out;
+}
+function applyTheme(t){
+  const root = document.documentElement.style;
+  root.setProperty('--accent', t.accent);
+  root.setProperty('--on-accent', lum(t.accent) > 0.18 ? '#111111' : '#ffffff');
+  root.setProperty('--accent2', lighten(t.accent2, 0.3));   // keeps text readable on the dark background
+  $('accentPick').value = t.accent;
+  $('accent2Pick').value = t.accent2;
+}
+function logoColors(img){
+  try {
+    const n = 64, c = document.createElement('canvas'); c.width = c.height = n;
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, n, n);
+    const d = ctx.getImageData(0, 0, n, n).data, buckets = {};
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+      if (a < 128) continue;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      if (max < 30 || (max - min) / max < 0.25) continue;   // skip black, white and greys
+      const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5);
+      const bk = buckets[k] || (buckets[k] = {n: 0, r: 0, g: 0, b: 0});
+      bk.n++; bk.r += r; bk.g += g; bk.b += b;
+    }
+    const cols = Object.values(buckets).sort((x, y) => y.n - x.n).map(x => rgbToHex(x.r / x.n, x.g / x.n, x.b / x.n));
+    if (!cols.length) return null;
+    const dist = (p, q) => { const A = hexToRgb(p), B = hexToRgb(q); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+    const second = cols.find(x => dist(x, cols[0]) > 90);
+    return {accent: cols[0], accent2: second || lighten(cols[0], 0.45)};
+  } catch (e) { return null; }
+}
+function showLogo(src){
+  const img = $('logo');
+  img.onload = () => {
+    img.classList.remove('hidden');
+    if (!theme) { const c = logoColors(img); if (c) { theme = c; store.set('theme', theme); applyTheme(theme); } }
+  };
+  img.onerror = () => img.classList.add('hidden');
+  img.src = src;
+}
+function chooseLogo(file){
+  const img = new Image();
+  img.onload = () => {
+    const s = Math.min(1, 512 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/png');
+    URL.revokeObjectURL(img.src);
+    const saved = store.set('logo', url);
+    const cols = logoColors(img);
+    if (cols) { theme = cols; store.set('theme', theme); applyTheme(theme); }
+    showLogo(url);
+    setStatus((saved ? 'Logo saved' : 'Logo shown, but it is too large to remember after reload') +
+      (cols ? ', and the colours now come from it.' : '. Pick the team colours under Team look.'));
+  };
+  img.onerror = () => setStatus('That file could not be read as an image.');
+  img.src = URL.createObjectURL(file);
+}
 
 /* ---------- PKCE login ---------- */
 function rand(n){
@@ -167,6 +537,9 @@ function b64url(buf){
 async function login(){
   const id = $('clientId').value.trim();
   if (!id) return setStatus('Paste your Spotify Client ID first.');
+  if (location.origin === 'null' || location.protocol === 'file:' || location.protocol === 'about:') {
+    return setStatus('Open this page in a normal browser tab from a web address (for example http://127.0.0.1:8080/index.html), not from a preview or file:// link.');
+  }
   store.set('clientId', id);
   const verifier = rand(64);
   const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
@@ -182,7 +555,8 @@ async function tokenRequest(body){
     method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body
   });
   if (!r.ok) throw new Error('Spotify login failed (' + r.status + '). Check the Client ID and Redirect URI.');
-  const j = await r.json();
+  let j;
+  try { j = JSON.parse(await r.text()); } catch { throw new Error('Unexpected reply from Spotify login. Try logging in again.'); }
   const prev = store.get('tokens', {});
   store.set('tokens', {
     access: j.access_token,
@@ -222,21 +596,24 @@ async function api(path, opts = {}){
   const headers = {'Authorization': 'Bearer ' + token};
   if (opts.body) headers['Content-Type'] = 'application/json';
   const r = await fetch('https://api.spotify.com/v1' + path, {...opts, headers});
-  if (r.status === 204) return null;
   if (!r.ok) {
     const t = await r.text();
-    if (r.status === 404 && /NO_ACTIVE_DEVICE|Device not found/i.test(t)) throw new Error('That device is not available. Open Spotify on the iPad, then press Refresh under Playback device.');
-    if (r.status === 403) throw new Error('Spotify refused that (403). Playback control needs Premium, and your account must be added to the app in the developer dashboard.');
+    if (r.status === 404 && /NO_ACTIVE_DEVICE|Device not found/i.test(t)) throw new Error('That device is not available. Open Spotify on it, then press Refresh under Playback device.');
+    if (r.status === 429) throw new Error('Spotify says too many requests. Wait a few seconds and try again.');
+    if (r.status === 403) throw new Error('Spotify refused that (403): ' + t.slice(0, 160) + '. Playback control needs Premium, and your account must be added to the app in the developer dashboard.');
     throw new Error('Spotify error ' + r.status + ': ' + t.slice(0, 120));
   }
-  return r.status === 200 ? r.json() : null;
+  // Player commands (play, pause, skip) can answer with a non-JSON body; nothing in it is needed.
+  if (r.status === 204 || (opts.method && opts.method !== 'GET')) return null;
+  const txt = await r.text();
+  if (!txt.trim()) return null;
+  try { return JSON.parse(txt); }
+  catch { throw new Error('Unexpected reply from Spotify: ' + txt.slice(0, 120)); }
 }
 const devQS = () => deviceId ? '?device_id=' + encodeURIComponent(deviceId) : '';
 
 /* ---------- Devices ---------- */
-function updateDeviceLabel(){
-  $('deviceLabel').textContent = deviceId ? deviceName : 'none';
-}
+function updateDeviceLabel(){ $('deviceLabel').textContent = deviceId ? deviceName : 'none'; }
 async function refreshDevices(){
   const d = await api('/me/player/devices');
   const sel = $('devices');
@@ -245,7 +622,7 @@ async function refreshDevices(){
     const o = document.createElement('option');
     o.textContent = 'No devices found';
     sel.appendChild(o);
-    return setStatus('Open Spotify on the iPad and start any song once, then press Refresh.');
+    return setStatus('Open Spotify on the playback device and start any song once, then press Refresh.');
   }
   d.devices.forEach(x => {
     const o = document.createElement('option');
@@ -274,16 +651,13 @@ function useDevice(){
 let pollTimer = null;
 function startPolling(){ if (!pollTimer) { pollState(); pollTimer = setInterval(pollState, 3000); } }
 function stopPolling(){ clearInterval(pollTimer); pollTimer = null; }
-
 async function pollState(){
   if (!store.get('tokens')) return;
-  try {
-    renderState(await api('/me/player'));
-  } catch (e) { /* stay quiet between polls; actions show errors */ }
+  try { renderState(await api('/me/player')); } catch (e) { /* stay quiet between polls; actions show errors */ }
 }
 function renderState(s){
   if (!s || !s.item) {
-    $('title').textContent = 'Nothing playing'; $('artist').textContent = ''; $('art').src = '';
+    $('title').textContent = 'Nothing playing'; $('artist').textContent = ''; $('art').removeAttribute('src');
     paused = true; duration = 0; $('progress').style.width = '0%';
     $('playBtn').textContent = '▶';
     return;
@@ -291,7 +665,8 @@ function renderState(s){
   const t = s.item;
   $('title').textContent = t.name;
   $('artist').textContent = (t.artists || []).map(a => a.name).join(', ');
-  $('art').src = ((t.album && t.album.images) || [])[0]?.url || '';
+  const art = ((t.album && t.album.images) || [])[0];
+  if (art) $('art').src = art.url; else $('art').removeAttribute('src');
   $('playBtn').textContent = s.is_playing ? '❚❚' : '▶';
   paused = !s.is_playing; duration = t.duration_ms; position = s.progress_ms || 0; posAt = Date.now();
 }
@@ -302,94 +677,317 @@ setInterval(() => {
 }, 500);
 
 /* ---------- Controls ---------- */
+function needDevice(){ if (!deviceId) throw new Error('Pick your playback device under Playback device first.'); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Some Spotify apps ignore the start position sent with "play" and start the song at 0:00.
+// For those, the page mutes the device, starts the song, jumps to the start point, then
+// turns the volume back up, so the crowd hears a short silence instead of the song's opening.
+let ignoresStart = store.get('ignoresStart', {});   // per device: true / false once known
+const devParam = () => deviceId ? 'device_id=' + encodeURIComponent(deviceId) : '';
+const setVolume = v => api('/me/player/volume?volume_percent=' + Math.round(v) + '&' + devParam(), {method: 'PUT'});
+
 async function playItem(item, extra = {}){
-  if (!deviceId) throw new Error('Pick your iPad under Playback device first.');
-  const body = item.context ? {context_uri: item.context, ...extra} : {uris: [item.uri], ...extra};
-  await api('/me/player/play' + devQS(), {method: 'PUT', body: JSON.stringify(body)});
+  needDevice();
+  const body = item.context ? {context_uri: item.context, ...extra} : {uris: item.uris || [item.uri], ...extra};
+  const target = extra.position_ms || 0;
+  let restoreVol = null;
+  if (target > 0 && ignoresStart[deviceId] !== false) {
+    try {
+      const s = await api('/me/player');
+      const dv = s && s.device;
+      if (dv && dv.id === deviceId && dv.supports_volume !== false && typeof dv.volume_percent === 'number' && dv.volume_percent > 0) {
+        await setVolume(0);
+        restoreVol = dv.volume_percent;
+      }
+    } catch (e) { /* carry on without muting */ }
+  }
+  try {
+    await api('/me/player/play' + devQS(), {method: 'PUT', body: JSON.stringify(body)});
+    if (target > 0) {
+      const firstUri = item.uris ? item.uris[0] : (item.uri || (extra.offset && extra.offset.uri) || null);
+      const neededJump = await ensurePosition(firstUri, target);
+      if (neededJump !== null) { ignoresStart[deviceId] = neededJump; store.set('ignoresStart', ignoresStart); }
+    }
+  } finally {
+    if (restoreVol !== null) await restoreVolume(restoreVol);
+  }
   setTimeout(pollState, 700);
 }
+async function restoreVolume(v){
+  for (let i = 0; i < 3; i++) {
+    try { await setVolume(v); return; } catch (e) { await sleep(300); }
+  }
+  throw new Error('Spotify did not turn the volume back up. Set the volume in the Spotify app.');
+}
+// Returns true if a jump was needed, false if the song started in the right place, null if unknown.
+async function ensurePosition(uri, target){
+  const seek = () => api('/me/player/seek?position_ms=' + Math.round(target) + '&' + devParam(), {method: 'PUT'});
+  for (let i = 0; i < 20; i++) {
+    if (i) await sleep(150);
+    let s = null;
+    try { s = await api('/me/player'); } catch (e) { continue; }
+    if (!s || !s.item) continue;
+    const linked = s.item.linked_from && s.item.linked_from.uri;
+    if (uri && s.item.uri !== uri && linked !== uri) continue;   // the new song hasn't started yet
+    if ((s.progress_ms || 0) >= target - 1500) return false;
+    await seek();
+    for (let j = 0; j < 8; j++) {                                 // wait for the jump before unmuting
+      await sleep(150);
+      let t = null;
+      try { t = await api('/me/player'); } catch (e) { continue; }
+      if (t && t.item && (t.progress_ms || 0) >= target - 1500) break;
+    }
+    return true;
+  }
+  await seek();   // couldn't confirm the song changed; jump anyway
+  return null;
+}
 async function togglePlay(){
-  if (!deviceId) throw new Error('Pick your iPad under Playback device first.');
-  await api((paused ? '/me/player/play' : '/me/player/pause') + devQS(), {method: 'PUT'});
+  needDevice();
+  const s = await api('/me/player');
+  const playing = !!(s && s.is_playing);
+  await api((playing ? '/me/player/pause' : '/me/player/play') + devQS(), {method: 'PUT'});
   setTimeout(pollState, 500);
 }
 async function skip(dir){
-  if (!deviceId) throw new Error('Pick your iPad under Playback device first.');
+  needDevice();
   await api('/me/player/' + dir + devQS(), {method: 'POST'});
   setTimeout(pollState, 700);
+}
+
+/* ---------- Songs and cues ---------- */
+const sKey = (catId, s) => catId + '|' + s.t + '|' + s.a;
+const catOf = id => CATS.find(c => c.id === id);
+function songByKey(key){ const id = key.split('|')[0]; return (SONGS[id] || []).find(s => sKey(id, s) === key); }
+function padCue(id){
+  if (cues[id]) return cues[id];
+  const s = SONGS[id][0];
+  return {key: sKey(id, s), t: s.t, a: s.a};
+}
+function cueStart(cue){
+  if (cue.key) {
+    if (cueStarts[cue.key] !== undefined) return cueStarts[cue.key];
+    const s = songByKey(cue.key);
+    return s ? s.start : 0;
+  }
+  return cue.start || 0;
+}
+function cueNote(cue){ const s = cue.key && songByKey(cue.key); return s ? s.n : ''; }
+function knownTrack(cue){ return cue.uri ? cue : trackCache[cue.t + '|' + cue.a]; }
+
+function cleanQ(x){ return x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\.\.\.|\*/g, '').replace(/\s+/g, ' ').trim(); }
+async function findTrack(t, a){
+  const k = t + '|' + a;
+  if (trackCache[k]) return trackCache[k];
+  const firstArtist = a.split(/,|&| ft\.| feat\.?/i)[0];
+  const want = cleanQ(firstArtist).toLowerCase();
+  const search = async q => {
+    const d = await api('/search?type=track&limit=5&q=' + encodeURIComponent(cleanQ(q)));
+    return (d && d.tracks && d.tracks.items) || [];
+  };
+  let items = await search(t + ' ' + firstArtist);
+  if (!items.length) items = await search(t);
+  const match = items.find(x => x.artists.some(ar => {
+    const n = cleanQ(ar.name).toLowerCase();
+    return n.includes(want) || want.includes(n);
+  })) || items[0];
+  if (!match) throw new Error('Could not find "' + t + '" by ' + a + ' on Spotify.');
+  const v = {uri: match.uri, name: match.name, artist: match.artists.map(x => x.name).join(', '), explicit: !!match.explicit};
+  trackCache[k] = v;
+  store.set('trackCache', trackCache);
+  return v;
+}
+async function resolveMany(list, label){
+  const out = new Array(list.length);
+  for (let i = 0; i < list.length; i += 5) {
+    setStatus('Loading ' + label + ' songs (' + Math.min(i + 5, list.length) + '/' + list.length + ')…');
+    await Promise.all(list.slice(i, i + 5).map(async (s, j) => {
+      try { out[i + j] = (await findTrack(s.t, s.a)).uri; } catch (e) { /* skip a song Spotify can't find */ }
+    }));
+  }
+  return out.filter(Boolean);
+}
+function singleCueUris(){
+  const set = new Set();
+  CATS.filter(c => c.mode === 'single').forEach(c => {
+    const k = knownTrack(padCue(c.id));
+    if (k && k.uri) set.add(k.uri);
+  });
+  return set;
 }
 async function snapshot(){
   const s = await api('/me/player');
   if (!s || !s.item) return;
   const cur = s.item.uri;
-  const ctx = s.context && s.context.uri;
-  const isCue = Object.values(cues).some(c => c.uri === cur || (c.context && c.context === ctx));
-  if (!isCue) lastState = {context: ctx || null, track: cur, position: s.progress_ms || 0};
+  if (singleCueUris().has(cur)) return;   // a cue song is playing; keep the music saved before it
+  let uris = null;
+  if (activeList) {
+    const i = activeList.indexOf(cur);
+    if (i >= 0) uris = activeList.slice(i).concat(activeList.slice(0, i));
+  }
+  lastState = {context: (s.context && s.context.uri) || null, track: cur, uris, position: s.progress_ms || 0};
 }
 async function fire(id){
-  const cue = cues[id];
-  if (!cue) return setStatus('No track set for that cue. Click "Set" on its pad.');
+  const cat = catOf(id);
+  const cue = padCue(id);
   document.querySelectorAll('.pad').forEach(p => p.classList.toggle('active', p.dataset.id === id));
-  await run(async () => { await snapshot(); await playItem(cue); setStatus('Playing ' + cue.name); });
+  await run(async () => {
+    needDevice();
+    await snapshot();
+    if (cue.context) {
+      activeList = null;
+      await playItem({context: cue.context});
+      return setStatus('Playing ' + cue.t + '.');
+    }
+    const st = cueStart(cue);
+    const extra = st ? {position_ms: Math.round(st * 1000)} : {};
+    if (cat.mode === 'list') {
+      const list = SONGS[id];
+      const i = cue.key ? Math.max(0, list.findIndex(s => sKey(id, s) === cue.key)) : 0;
+      let uris = await resolveMany(list.slice(i).concat(list.slice(0, i)), cat.label);
+      if (cue.uri) uris = [cue.uri, ...uris.filter(u => u !== cue.uri)];
+      if (!uris.length) throw new Error('Could not find any ' + cat.label + ' songs on Spotify.');
+      activeList = uris;
+      await playItem({uris}, extra);
+      setStatus(cat.label + ': playing ' + uris.length + ' songs in order, starting with ' + cue.t + '.');
+    } else {
+      const uri = cue.uri || (await findTrack(cue.t, cue.a)).uri;
+      await playItem({uri}, extra);
+      setStatus('Playing ' + cue.t + (st ? ' from ' + fmtTime(st) : '') + '.');
+    }
+    renderPads();
+  });
 }
 async function resumePrevious(){
   if (!lastState) return setStatus('Nothing to resume yet.');
   const extra = {position_ms: lastState.position};
-  if (lastState.context) extra.offset = {uri: lastState.track};
-  const item = lastState.context ? {context: lastState.context} : {uri: lastState.track};
+  let item;
+  if (lastState.uris) item = {uris: lastState.uris};
+  else if (lastState.context) { item = {context: lastState.context}; extra.offset = {uri: lastState.track}; }
+  else item = {uri: lastState.track};
   await run(() => playItem(item, extra));
+}
+async function currentPositionFor(uri, hint){
+  const st = await api('/me/player');
+  if (!st || !st.item) throw new Error('Nothing is playing. ' + hint);
+  const linked = st.item.linked_from && st.item.linked_from.uri;
+  if (st.item.uri !== uri && linked !== uri) throw new Error('A different song is playing. ' + hint);
+  return Math.round((st.progress_ms || 0) / 1000);
+}
+async function markPad(id){
+  const cue = padCue(id);
+  if (cue.context) throw new Error('Start points work for single songs, not playlists or albums.');
+  const uri = cue.uri || (await findTrack(cue.t, cue.a)).uri;
+  const sec = await currentPositionFor(uri, "Press Play on the pad, move to the spot you want in Spotify, then press ⏱ Mark.");
+  if (cue.key) { cueStarts[cue.key] = sec; store.set('cueStarts', cueStarts); }
+  else { cue.start = sec; cues[id] = cue; store.set('cues2', cues); }
+  renderPads();
+  if (assigningId === id) renderSongList(id);
+  setStatus(catOf(id).label + ' will now start at ' + fmtTime(sec) + '.');
 }
 
 /* ---------- Pads ---------- */
 function renderPads(){
   const wrap = $('pads'); wrap.innerHTML = '';
-  CUES.forEach(c => {
-    const cue = cues[c.id];
-    const el = document.createElement('div');
-    el.className = 'pad ' + (c.cls || '') + (cue ? '' : ' empty');
-    el.dataset.id = c.id;
+  CATS.forEach(cat => {
+    const cue = padCue(cat.id);
+    const known = knownTrack(cue);
+    const el = div('pad' + (cat.hot ? ' hot' : ''));
+    el.dataset.id = cat.id;
 
-    const label = document.createElement('div');
-    label.className = 'label';
-    label.textContent = c.label + '  [' + c.key + ']';
-    const track = document.createElement('div');
-    track.className = 'track';
-    track.textContent = cue ? cue.name + (cue.artist ? ' — ' + cue.artist : '') : 'No track set';
+    const label = div('label', cat.label);
+    const key = document.createElement('small'); key.textContent = '[' + cat.key + ']';
+    label.appendChild(key);
+    const sub = div('sub', cat.sub);
+    const track = div('track', (cat.mode === 'list' ? 'Starts with: ' : '') + cue.t + (cue.a ? ' — ' + cue.a : ''));
+    track.title = track.textContent;
+    const startTxt = cat.mode === 'list'
+      ? 'Plays all ' + SONGS[cat.id].length + ' songs in order'
+      : [cue.context ? 'Plays the playlist/album' : 'Starts at ' + fmtTime(cueStart(cue)), cueNote(cue), known && known.explicit ? 'Explicit' : ''].filter(Boolean).join(' · ');
+    const start = div('start', startTxt);
 
-    const btns = document.createElement('div');
-    btns.className = 'btns';
-    const play = document.createElement('button');
-    play.className = 'primary'; play.textContent = 'Play'; play.disabled = !cue;
-    play.onclick = () => fire(c.id);
-    const set = document.createElement('button');
-    set.className = 'ghost'; set.textContent = cue ? 'Change' : 'Set';
-    set.onclick = () => openAssign(c);
-    btns.append(play, set);
+    const btns = div('btns');
+    btns.append(
+      btn('Play', 'Fire this cue (key ' + cat.key + ')', () => fire(cat.id), 'primary'),
+      btn('Change', cat.mode === 'list' ? 'Pick the first song' : 'Pick the song for this cue', () => openAssign(cat.id))
+    );
+    if (cat.mode === 'single') btns.append(btn('⏱ Mark', "Save the current playback position as this song's start point", () => markPad(cat.id)));
 
-    el.append(label, track, btns);
+    el.append(label, sub, track, start, btns);
     wrap.appendChild(el);
   });
 }
 
-/* ---------- Assign tracks to cues ---------- */
-function openAssign(c){
-  assigningId = c.id;
-  $('assignTitle').textContent = 'Set cue: ' + c.label;
+/* ---------- Choosing songs ---------- */
+function openAssign(id){
+  const cat = catOf(id);
+  assigningId = id;
+  $('assignTitle').textContent = (cat.mode === 'list' ? 'First song: ' : 'Song for ') + cat.label;
+  $('assignNote').textContent = cat.sub + '. ' + (cat.note ? cat.note + ' ' : '') +
+    (cat.mode === 'list' ? 'This pad plays all ' + SONGS[id].length + ' songs in order, starting with the one you pick.' : '');
   $('assignCard').classList.remove('hidden');
   $('results').innerHTML = '';
   $('q').value = '';
-  $('q').focus();
-  $('assignCard').scrollIntoView({behavior: 'smooth', block: 'center'});
+  const c = cues[id];
+  $('startAt').value = c && !c.key ? (c.start || 0) : 0;
+  renderSongList(id);
+  $('assignCard').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function closeAssign(){ assigningId = null; $('assignCard').classList.add('hidden'); }
-function assignCue(cue){
-  if (!assigningId) return;
-  cues[assigningId] = cue;
-  store.set('cues', cues);
-  const label = CUES.find(c => c.id === assigningId).label;
-  setStatus(label + ' set to ' + cue.name);
+
+function renderSongList(id){
+  const box = $('suggestions'); box.innerHTML = '';
+  const current = padCue(id);
+  SONGS[id].forEach(s => {
+    const key = sKey(id, s);
+    const custom = cueStarts[key] !== undefined;
+    const st = custom ? cueStarts[key] : s.start;
+    const known = trackCache[s.t + '|' + s.a];
+    const row = div('result' + (current.key === key ? ' current' : ''));
+    const txt = document.createElement('div'); txt.style.flex = '1';
+    const b = document.createElement('b'); b.textContent = s.t + (known && known.explicit ? '  [E]' : '');
+    const sm = document.createElement('small');
+    sm.textContent = s.a + ' · ' + s.era + ' · starts ' + fmtTime(st) + (custom ? ' (your mark)' : '') + (s.n ? ' — ' + s.n : '');
+    txt.append(b, sm);
+    row.append(txt,
+      btn('▶', 'Preview from its start point', () => previewSong(id, s)),
+      btn('⏱', "Save where it's playing now as this song's start point", () => markSong(id, s)));
+    row.onclick = () => pickSong(id, s);
+    box.appendChild(row);
+  });
+}
+function pickSong(id, s){
+  cues[id] = {key: sKey(id, s), t: s.t, a: s.a};
+  store.set('cues2', cues);
   closeAssign();
   renderPads();
+  setStatus(catOf(id).label + ' set to ' + s.t + '.');
+}
+async function previewSong(id, s){
+  const t = await findTrack(s.t, s.a);
+  const key = sKey(id, s);
+  const st = cueStarts[key] !== undefined ? cueStarts[key] : s.start;
+  await playItem({uri: t.uri}, st ? {position_ms: st * 1000} : {});
+  renderSongList(id);
+  setStatus('Previewing ' + t.name + (t.explicit ? ' (explicit)' : '') + '. Click the song name to use it.');
+}
+async function markSong(id, s){
+  const t = await findTrack(s.t, s.a);
+  const sec = await currentPositionFor(t.uri, 'Press ▶ on the song, move to the spot you want in Spotify, then press ⏱.');
+  cueStarts[sKey(id, s)] = sec;
+  store.set('cueStarts', cueStarts);
+  renderPads();
+  renderSongList(id);
+  setStatus(s.t + ' will now start at ' + fmtTime(sec) + ' for ' + catOf(id).label + '.');
+}
+function setPadToSearched(cue){
+  if (!assigningId) return;
+  const id = assigningId;
+  cues[id] = {start: Number($('startAt').value) || 0, ...cue};
+  store.set('cues2', cues);
+  closeAssign();
+  renderPads();
+  setStatus(catOf(id).label + ' set to ' + cue.t + '.');
 }
 function parseLink(s){
   const m = s.match(/spotify\.com\/(track|playlist|album)\/([A-Za-z0-9]+)/) || s.match(/^spotify:(track|playlist|album):([A-Za-z0-9]+)$/);
@@ -397,17 +995,14 @@ function parseLink(s){
 }
 async function assignFromLink(type, id){
   const uri = 'spotify:' + type + ':' + id;
-  let meta = {name: 'Pasted ' + type, artist: ''};
+  let t = 'Pasted ' + type, a = '', explicit = false;
   try {
     const d = await api('/' + type + 's/' + id);
-    const imgs = d.images || (d.album && d.album.images) || [];
-    meta = {
-      name: d.name,
-      artist: d.artists ? d.artists.map(a => a.name).join(', ') : ((d.owner && d.owner.display_name) || ''),
-      art: (imgs[imgs.length - 1] || imgs[0] || {}).url || ''
-    };
-  } catch (e) { /* keep the generic name; the cue still plays */ }
-  assignCue(type === 'track' ? {uri, ...meta} : {context: uri, ...meta});
+    t = d.name;
+    a = d.artists ? d.artists.map(x => x.name).join(', ') : ((d.owner && d.owner.display_name) || '');
+    explicit = !!d.explicit;
+  } catch (e) { /* keep the generic name; it still plays */ }
+  setPadToSearched(type === 'track' ? {uri, t, a, explicit} : {context: uri, t, a});
 }
 async function doSearch(){
   const q = $('q').value.trim();
@@ -417,21 +1012,23 @@ async function doSearch(){
   await run(async () => {
     const d = await api('/search?type=track&limit=8&q=' + encodeURIComponent(q));
     const box = $('results'); box.innerHTML = '';
-    d.tracks.items.forEach(t => {
-      const row = document.createElement('div');
-      row.className = 'result';
+    const items = (d && d.tracks && d.tracks.items) || [];
+    items.forEach(t => {
+      const artists = t.artists.map(a => a.name).join(', ');
+      const row = div('result');
       const img = document.createElement('img');
-      img.src = (t.album.images[t.album.images.length - 1] || {}).url || '';
+      const im = t.album.images[t.album.images.length - 1];
+      if (im) img.src = im.url;
       img.alt = '';
       const txt = document.createElement('div');
       const b = document.createElement('b'); b.textContent = t.name;
-      const s = document.createElement('small'); s.textContent = t.artists.map(a => a.name).join(', ') + ' · ' + t.album.name;
+      const s = document.createElement('small'); s.textContent = (t.explicit ? 'Explicit · ' : '') + artists + ' · ' + t.album.name;
       txt.append(b, s);
       row.append(img, txt);
-      row.onclick = () => assignCue({uri: t.uri, name: t.name, artist: t.artists.map(a => a.name).join(', '), art: img.src});
+      row.onclick = () => setPadToSearched({uri: t.uri, t: t.name, a: artists, explicit: !!t.explicit});
       box.appendChild(row);
     });
-    if (!d.tracks.items.length) setStatus('No results for that search.');
+    if (!items.length) setStatus('No results for that search.');
   });
 }
 
@@ -439,7 +1036,7 @@ async function doSearch(){
 function updateAuthUI(){
   const on = !!store.get('tokens');
   $('loginCard').classList.toggle('hidden', on);
-  ['deviceCard','playerCard','padsCard'].forEach(id => $(id).classList.toggle('hidden', !on));
+  ['deviceCard', 'playerCard', 'padsCard'].forEach(id => $(id).classList.toggle('hidden', !on));
   $('logoutBtn').classList.toggle('hidden', !on);
   $('acct').textContent = on ? 'Connected to Spotify' : '';
   if (!on) closeAssign(); else startPolling();
@@ -456,11 +1053,28 @@ $('playBtn').onclick = () => run(togglePlay);
 $('prevBtn').onclick = () => run(() => skip('previous'));
 $('nextBtn').onclick = () => run(() => skip('next'));
 $('resumeBtn').onclick = resumePrevious;
+$('resetBtn').onclick = () => { cues = {}; store.set('cues2', cues); renderPads(); setStatus('Pads reset to the first song in each category.'); };
+
+$('logoFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) chooseLogo(f); e.target.value = ''; });
+$('logoReset').onclick = () => { store.del('logo'); $('logo').classList.add('hidden'); showLogo('logo.png'); setStatus('Logo removed.'); };
+const pickTheme = () => { theme = {accent: $('accentPick').value, accent2: $('accent2Pick').value}; store.set('theme', theme); applyTheme(theme); };
+$('accentPick').addEventListener('input', pickTheme);
+$('accent2Pick').addEventListener('input', pickTheme);
+$('logoColorsBtn').onclick = () => {
+  const img = $('logo');
+  if (img.classList.contains('hidden')) return setStatus('Add a logo first.');
+  const c = logoColors(img);
+  if (!c) return setStatus('No clear colours found in the logo. Pick them with the colour boxes.');
+  theme = c; store.set('theme', theme); applyTheme(theme); setStatus('Colours taken from the logo.');
+};
+$('themeReset').onclick = () => { theme = null; store.del('theme'); applyTheme(DEFAULT_THEME); setStatus('Default colours restored.'); };
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('input, select')) return;
-  const cue = CUES.find(c => c.key === e.key);
-  if (cue) return fire(cue.id);
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('input, select, textarea')) return;
+  if (!store.get('tokens')) return;
+  const cat = CATS.find(c => c.key === e.key);
+  if (cat) return fire(cat.id);
   if (e.code === 'Space') { e.preventDefault(); run(togglePlay); }
   else if (e.key === 'n' || e.key === 'N') run(() => skip('next'));
   else if (e.key === 'p' || e.key === 'P') run(() => skip('previous'));
@@ -469,6 +1083,9 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Start ---------- */
 (async function init(){
+  store.del('cues'); store.del('songStarts');   // left over from the earlier 6-cue version
+  applyTheme(theme || DEFAULT_THEME);
+  showLogo(store.get('logo', null) || 'logo.png');
   $('redirect').textContent = REDIRECT;
   $('clientId').value = clientId();
   updateDeviceLabel();
