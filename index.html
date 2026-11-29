@@ -26,7 +26,7 @@ button.primary{background:var(--accent);color:var(--on-accent);font-weight:700}
 button.ghost,.filebtn{background:transparent;border:1px solid var(--line);color:var(--text)}
 .filebtn{position:relative;display:inline-block}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-input:not([type]),input[type=text],select{font:inherit;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;flex:1;min-width:0}
+input:not([type]),input[type=text],input[type=password],select{font:inherit;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;flex:1;min-width:0}
 input[type=color]{width:48px;height:38px;border:1px solid var(--line);border-radius:8px;background:#0b1622;padding:2px;cursor:pointer}
 a{color:var(--accent2)}
 code{background:#0b1622;padding:2px 6px;border-radius:6px;word-break:break-all}
@@ -63,6 +63,9 @@ summary{cursor:pointer;font-family:Oswald,Impact,sans-serif;font-weight:500;text
 .result small{color:var(--muted);display:block;line-height:1.4}
 .result button{flex:none;padding:6px 10px}
 #status{font-size:13px;color:var(--gold);min-height:18px;padding:0 4px}
+textarea{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:220px;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0;tab-size:16}
+#listPreview{white-space:pre-wrap;margin-bottom:10px}
+h4{margin:18px 0 6px;font-size:14px}
 .hidden{display:none !important}
 </style>
 </head>
@@ -155,6 +158,32 @@ summary{cursor:pointer;font-family:Oswald,Impact,sans-serif;font-weight:500;text
 
   <div id="status"></div>
 
+  <details class="card" id="listCard">
+    <summary>Set list</summary>
+    <p class="muted" id="listInfo" style="margin-top:12px"></p>
+    <p class="muted">Paste a list laid out like your set list document: a category heading line, such as <code>2. Period Start (Faceoff Buildup)</code>, then one song per line with Song, Artist, Era, Start and Cue Note. Separate the columns with tabs (pasting a table from Word or Google Docs does this), or with <code> - </code> or <code> | </code>. Start times are minutes:seconds, like <code>1:35</code>. Warmup, Zamboni and Intermission play their whole list; other categories play one song. The first 9 categories get keys 1–9.</p>
+    <div class="row">
+      <button class="ghost" id="exportBtn">Load the current list into the box</button>
+      <button class="ghost" id="checkBtn">Check</button>
+    </div>
+    <textarea id="listText" spellcheck="false" placeholder="1. Goal (Big Moments)&#10;Back in Black - AC/DC - 80s - 0:04 - Riff after the hi-hat&#10;Kickstart My Heart - Mötley Crüe - 80s - 0:15&#10;&#10;2. Penalty (Box Walks)&#10;Breaking the Law - Judas Priest - 80s - 0:00"></textarea>
+    <div class="muted" id="listPreview"></div>
+    <div class="row">
+      <button class="primary" id="saveGhBtn">Save to GitHub (all devices)</button>
+      <button class="ghost" id="applyLocalBtn">Use on this device only</button>
+      <button class="ghost hidden" id="useSharedBtn">Go back to the shared list</button>
+    </div>
+    <p class="muted">Using a new list replaces the ⏱ start-time marks on this device. To keep your marks, load the current list into the box first and edit that.</p>
+    <h4>Saving to GitHub</h4>
+    <p class="muted">Needs a GitHub token, pasted once on each device you save from. On github.com open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>, choose <b>Only select repositories</b> → <span id="repoName"></span>, set <b>Repository permissions → Contents</b> to <b>Read and write</b>, generate it, and paste it here. It is kept in this browser only.</p>
+    <div class="row">
+      <input type="password" id="ghToken" placeholder="GitHub token" autocomplete="off">
+      <button id="saveTokenBtn">Save token</button>
+      <button class="ghost" id="forgetTokenBtn">Forget token</button>
+    </div>
+    <div class="muted" id="tokenInfo" style="margin-top:6px"></div>
+  </details>
+
   <details class="card" id="lookCard">
     <summary>Team look</summary>
     <div class="row" style="margin-top:14px">
@@ -176,11 +205,13 @@ summary{cursor:pointer;font-family:Oswald,Impact,sans-serif;font-weight:500;text
 const SCOPES = ['user-read-playback-state','user-modify-playback-state','user-read-currently-playing','user-read-private','user-read-email'];
 const REDIRECT = location.origin + location.pathname;
 
-const CATS = [
+// The set list built into the page. A list saved to GitHub or on this device replaces it.
+const BUILTIN_CATS = [
  {
   "id": "warmup",
   "label": "WARMUP",
   "mode": "list",
+  "name": "Warmup",
   "key": "1",
   "sub": "High-Energy Pacing",
   "note": "Since warmups run 10–15 minutes, start all warmup tracks at 0:00 to let the rhythm build."
@@ -189,6 +220,7 @@ const CATS = [
   "id": "period",
   "label": "PERIOD START",
   "mode": "single",
+  "name": "Period Start",
   "key": "2",
   "sub": "Faceoff Buildup",
   "note": ""
@@ -197,6 +229,7 @@ const CATS = [
   "id": "powerplay",
   "label": "POWER PLAY",
   "mode": "single",
+  "name": "Power Play",
   "key": "3",
   "sub": "Urgency & Pressure",
   "note": ""
@@ -205,6 +238,7 @@ const CATS = [
   "id": "penalty",
   "label": "PENALTY",
   "mode": "single",
+  "name": "Penalty",
   "key": "4",
   "sub": "Visitor Chirps & Box Walks",
   "note": ""
@@ -213,6 +247,7 @@ const CATS = [
   "id": "timeout",
   "label": "TIMEOUT",
   "mode": "single",
+  "name": "Timeout",
   "key": "5",
   "sub": "Crowd Singalongs & Breath Catchers",
   "note": ""
@@ -222,6 +257,7 @@ const CATS = [
   "label": "HYPE",
   "mode": "single",
   "hot": true,
+  "name": "Hype",
   "key": "6",
   "sub": "Big Hits, Fights & Massive Saves",
   "note": ""
@@ -231,6 +267,7 @@ const CATS = [
   "label": "FINAL 2 MIN",
   "mode": "single",
   "hot": true,
+  "name": "Final 2 Minutes Hype",
   "key": "7",
   "sub": "Crunch Time",
   "note": ""
@@ -239,13 +276,14 @@ const CATS = [
   "id": "zamboni",
   "label": "ZAMBONI",
   "mode": "list",
+  "name": "Zamboni",
   "key": "8",
   "sub": "Intermission Cruise & Fun Vibes",
   "note": "Start all Zamboni tracks at 0:00 to give fans a relaxed, upbeat soundtrack while the ice is resurfaced."
  }
 ];
 
-const SONGS = {
+const BUILTIN_SONGS = {
   warmup: [
     {"t":"Panama","a":"Van Halen","era":"80s","start":0,"n":""},
     {"t":"Back in Black","a":"AC/DC","era":"80s","start":0,"n":""},
@@ -423,6 +461,7 @@ const SONGS = {
     {"t":"I Gotta Feeling","a":"The Black Eyed Peas","era":"Modern","start":0,"n":""}
   ]
 };
+let CATS = BUILTIN_CATS, SONGS = BUILTIN_SONGS, listSource = 'builtin';
 
 const $ = id => document.getElementById(id);
 const store = {
@@ -760,7 +799,8 @@ const sKey = (catId, s) => catId + '|' + s.t + '|' + s.a;
 const catOf = id => CATS.find(c => c.id === id);
 function songByKey(key){ const id = key.split('|')[0]; return (SONGS[id] || []).find(s => sKey(id, s) === key); }
 function padCue(id){
-  if (cues[id]) return cues[id];
+  const c = cues[id];
+  if (c && (!c.key || songByKey(c.key))) return c;   // ignore a pick whose song left the list
   const s = SONGS[id][0];
   return {key: sKey(id, s), t: s.t, a: s.a};
 }
@@ -896,8 +936,7 @@ function renderPads(){
     el.dataset.id = cat.id;
 
     const label = div('label', cat.label);
-    const key = document.createElement('small'); key.textContent = '[' + cat.key + ']';
-    label.appendChild(key);
+    if (cat.key) { const key = document.createElement('small'); key.textContent = '[' + cat.key + ']'; label.appendChild(key); }
     const sub = div('sub', cat.sub);
     const track = div('track', (cat.mode === 'list' ? 'Starts with: ' : '') + cue.t + (cue.a ? ' — ' + cue.a : ''));
     track.title = track.textContent;
@@ -908,7 +947,7 @@ function renderPads(){
 
     const btns = div('btns');
     btns.append(
-      btn('Play', 'Fire this cue (key ' + cat.key + ')', () => fire(cat.id), 'primary'),
+      btn('Play', cat.key ? 'Fire this cue (key ' + cat.key + ')' : 'Fire this cue', () => fire(cat.id), 'primary'),
       btn('Change', cat.mode === 'list' ? 'Pick the first song' : 'Pick the song for this cue', () => openAssign(cat.id))
     );
     if (cat.mode === 'single') btns.append(btn('⏱ Mark', "Save the current playback position as this song's start point", () => markPad(cat.id)));
@@ -1032,6 +1071,179 @@ async function doSearch(){
   });
 }
 
+/* ---------- Set list: paste it, use it on this device, or share it through GitHub ---------- */
+const TIME_RE = /^\d{1,2}:\d{2}$/;
+const KNOWN_CATS = [   // [name pattern, id, pad label, mode, highlighted]
+  [/warm/i, 'warmup', 'WARMUP', 'list'],
+  [/period/i, 'period', 'PERIOD START', 'single'],
+  [/power/i, 'powerplay', 'POWER PLAY', 'single'],
+  [/penalt/i, 'penalty', 'PENALTY', 'single'],
+  [/time\s?out/i, 'timeout', 'TIMEOUT', 'single'],
+  [/final|crunch/i, 'final2', 'FINAL 2 MIN', 'single', true],
+  [/hype/i, 'hype', 'HYPE', 'single', true],
+  [/zamboni|intermission/i, 'zamboni', 'ZAMBONI', 'list'],
+  [/goal/i, 'goal', 'GOAL', 'single', true]
+];
+function toSec(t){ const [m, s] = t.split(':').map(Number); return m * 60 + s; }
+function parseSetList(text){
+  const cats = [], songs = {}, warnings = [];
+  let cur = null;
+  const addCat = heading => {
+    let name = heading.replace(/^(#+|\d*[.)]|[-*•])\s*/, '').replace(/:$/, '').trim(), sub = '';
+    const m = name.match(/^(.*?)\s*\((.+)\)$/);
+    if (m) { name = m[1]; sub = m[2]; }
+    const k = KNOWN_CATS.find(x => x[0].test(name));
+    let id = k ? k[1] : (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cue');
+    while (songs[id]) id += '-2';
+    const cat = {id, label: k ? k[2] : name.toUpperCase().slice(0, 18), mode: k ? k[3] : (/pre-?game|post-?game|playlist/i.test(name) ? 'list' : 'single'),
+      name, sub, note: ''};
+    if (k && k[4]) cat.hot = true;
+    cats.push(cat);
+    songs[id] = [];
+    return cat;
+  };
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line) return;
+    if (/^note\s*:/i.test(line)) { if (cur) cur.note = line.replace(/^note\s*:\s*/i, ''); return; }
+    let f = raw.includes('\t') ? raw.split('\t')
+      : line.includes(' | ') ? line.split('|')
+      : /\s[-–—]\s/.test(line) ? line.split(/\s+[-–—]\s+/) : null;
+    if (f) { f = f.map(x => x.trim()); while (f.length && !f[f.length - 1]) f.pop(); }
+    if (f && /^song$/i.test(f[0] || '') && /^artist$/i.test(f[1] || '')) return;   // column header row
+    const tm = line.match(/(^|\s)(\d{1,2}:\d{2})(\s|$)/);
+    if (!tm && (!f || f.length < 2 || /^#/.test(line) || /:$/.test(line))) { cur = addCat(line); return; }
+    if (!f || f.length < 2) {   // "Song Artist 1:35" with no column separators
+      const at = line.indexOf(tm[2], tm.index);
+      f = [line.slice(0, at).replace(/[-–—|,]\s*$/, '').trim(), '', tm[2], line.slice(at + tm[2].length).replace(/^\s*[-–—|,]\s*/, '').trim()];
+    }
+    if (!cur) { warnings.push('Line ' + (i + 1) + ': song before any category heading, skipped.'); return; }
+    const ti = f.findIndex((x, j) => j >= 1 && TIME_RE.test(x));
+    const s = {t: f[0].replace(/^\d+[.)]\s+/, ''), a: '', era: '', start: 0, n: ''};
+    if (ti === -1) { s.a = f[1] || ''; s.era = f[2] || ''; s.n = f.slice(3).join(' '); }
+    else { s.a = ti > 1 ? f[1] : ''; s.era = f.slice(2, ti).join(' '); s.start = toSec(f[ti]); s.n = f.slice(ti + 1).join(' '); }
+    if (!s.t) { warnings.push('Line ' + (i + 1) + ': no song name, skipped.'); return; }
+    if (!s.a) warnings.push('Line ' + (i + 1) + ': no artist for "' + s.t + '", so Spotify may find a different version.');
+    songs[cur.id].push(s);
+  });
+  const kept = cats.filter(c => {
+    if (songs[c.id].length) return true;
+    warnings.push(c.label + ' has no songs, so it was left out.');
+    delete songs[c.id];
+    return false;
+  });
+  kept.forEach((c, i) => { c.key = i < 9 ? String(i + 1) : ''; });
+  return {cats: kept, songs, warnings};
+}
+function listToText(){
+  return CATS.map((c, i) => {
+    const lines = [(i + 1) + '. ' + (c.name || c.label) + (c.sub ? ' (' + c.sub + ')' : '')];
+    if (c.note) lines.push('Note: ' + c.note);
+    lines.push('Song\tArtist\tEra\tStart\tCue Note');
+    SONGS[c.id].forEach(s => {
+      const k = sKey(c.id, s);
+      const st = cueStarts[k] !== undefined ? cueStarts[k] : s.start;
+      lines.push([s.t, s.a, s.era, fmtTime(st), s.n].join('\t').replace(/\t+$/, ''));
+    });
+    return lines.join('\n');
+  }).join('\n\n') + '\n';
+}
+function useList(p, source){
+  CATS = p.cats; SONGS = p.songs; listSource = source;
+  closeAssign();
+  renderPads();
+  updateListInfo();
+}
+function updateListInfo(){
+  const n = CATS.reduce((sum, c) => sum + SONGS[c.id].length, 0);
+  const where = {builtin: 'the list built into this page', local: 'a list saved on this device only (not on GitHub)',
+    shared: 'the shared list from GitHub', 'shared-cached': 'the shared list from GitHub (saved copy)'}[listSource];
+  $('listInfo').textContent = 'Using ' + where + ': ' + CATS.length + ' categories, ' + n + ' songs.';
+  $('useSharedBtn').classList.toggle('hidden', listSource !== 'local');
+}
+function checkList(){
+  const text = $('listText').value;
+  if (!text.trim()) throw new Error('Paste a set list into the box first.');
+  const p = parseSetList(text);
+  if (!p.cats.length) throw new Error('No songs found. Each category needs a heading line, then one song per line.');
+  $('listPreview').textContent = 'Ready: ' + p.cats.map(c => c.label + ' ' + p.songs[c.id].length + (c.mode === 'list' ? ' (whole list)' : '')).join(' · ') +
+    (p.warnings.length ? '\n' + p.warnings.slice(0, 8).join('\n') + (p.warnings.length > 8 ? '\n…and ' + (p.warnings.length - 8) + ' more.' : '') : '');
+  return p;
+}
+function applyLocal(){
+  const p = checkList();
+  store.set('localList', $('listText').value);
+  cueStarts = {}; store.set('cueStarts', cueStarts);
+  useList(p, 'local');
+  setStatus('This set list is now in use on this device. Press Save to GitHub to send it to your other devices.');
+}
+
+function defaultRepo(){
+  const host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return host && seg && !/\.html?$/i.test(seg) ? host[1] + '/' + seg : 'andyc50/spotify-player';
+}
+function b64encode(s){
+  const b = new TextEncoder().encode(s);
+  let out = '';
+  for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(out);
+}
+function b64decode(s){ return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0))); }
+function ghFile(opts = {}, token){
+  const headers = {'Accept': 'application/vnd.github+json'};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (opts.body) headers['Content-Type'] = 'application/json';
+  return fetch('https://api.github.com/repos/' + defaultRepo() + '/contents/setlist.txt', {...opts, headers, cache: 'no-store'});
+}
+function ghError(status){
+  if (status === 401) return new Error('GitHub did not accept the token. It may have expired; make a new one and paste it in.');
+  if (status === 403 || status === 404) return new Error('The token can\'t write to ' + defaultRepo() + '. Give it Contents: Read and write on that repository.');
+  if (status === 409 || status === 422) return new Error('GitHub has a newer copy of the set list. Press Save to GitHub again.');
+  return new Error('GitHub error ' + status + '.');
+}
+async function loadShared(){
+  try {
+    const r = await ghFile();
+    if (!r.ok) return false;
+    const j = JSON.parse(await r.text());
+    const text = b64decode(j.content);
+    const prev = store.get('sharedList', null);
+    store.set('sharedList', {text, sha: j.sha});
+    if (store.get('localList', null)) return true;   // a device-only list stays in charge here
+    const p = parseSetList(text);
+    if (!p.cats.length) return false;
+    if (!prev || prev.text !== text) { cueStarts = {}; store.set('cueStarts', cueStarts); }   // the shared list changed
+    useList(p, 'shared');
+    return true;
+  } catch (e) { return false; }
+}
+async function saveToGitHub(){
+  const token = store.get('ghToken', '');
+  if (!token) throw new Error('Paste your GitHub token under "Saving to GitHub" and press Save token first.');
+  const p = checkList();
+  const text = $('listText').value.replace(/\r\n/g, '\n');
+  setStatus('Saving the set list to GitHub…');
+  let sha = null;
+  const g = await ghFile({}, token);
+  if (g.ok) sha = JSON.parse(await g.text()).sha;
+  else if (g.status !== 404) throw ghError(g.status);
+  const body = {message: 'Update set list from the game player', content: b64encode(text)};
+  if (sha) body.sha = sha;
+  const r = await ghFile({method: 'PUT', body: JSON.stringify(body)}, token);
+  if (!r.ok) throw ghError(r.status);
+  const j = JSON.parse(await r.text());
+  store.set('sharedList', {text, sha: j.content && j.content.sha});
+  store.del('localList');
+  cueStarts = {}; store.set('cueStarts', cueStarts);
+  useList(p, 'shared');
+  setStatus('Saved to GitHub. Your other devices get this list when they open or reload the page.');
+}
+function updateTokenInfo(){
+  $('repoName').textContent = defaultRepo();
+  $('tokenInfo').textContent = store.get('ghToken', '') ? 'A token is saved on this device.' : 'No token saved on this device.';
+}
+
 /* ---------- Layout / events ---------- */
 function updateAuthUI(){
   const on = !!store.get('tokens');
@@ -1069,6 +1281,25 @@ $('logoColorsBtn').onclick = () => {
 };
 $('themeReset').onclick = () => { theme = null; store.del('theme'); applyTheme(DEFAULT_THEME); setStatus('Default colours restored.'); };
 
+$('exportBtn').onclick = () => { $('listText').value = listToText(); $('listPreview').textContent = ''; setStatus('The current set list is in the box. Your ⏱ marks are included as start times.'); };
+$('checkBtn').onclick = () => run(async () => { checkList(); setStatus('Set list checked. Details are under the box.'); });
+$('applyLocalBtn').onclick = () => run(async () => applyLocal());
+$('saveGhBtn').onclick = () => run(saveToGitHub);
+$('useSharedBtn').onclick = () => run(async () => {
+  store.del('localList');
+  const cached = store.get('sharedList', null);
+  const p = cached && parseSetList(cached.text);
+  if (p && p.cats.length) useList(p, 'shared-cached'); else useList({cats: BUILTIN_CATS, songs: BUILTIN_SONGS}, 'builtin');
+  await loadShared();
+  setStatus('Back on the shared set list.');
+});
+$('saveTokenBtn').onclick = () => {
+  const t = $('ghToken').value.trim();
+  if (!t) return setStatus('Paste the token into the box first.');
+  store.set('ghToken', t); $('ghToken').value = ''; updateTokenInfo(); setStatus('GitHub token saved on this device.');
+};
+$('forgetTokenBtn').onclick = () => { store.del('ghToken'); updateTokenInfo(); setStatus('GitHub token removed from this device.'); };
+
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest && e.target.closest('input, select, textarea')) return;
@@ -1086,10 +1317,16 @@ document.addEventListener('keydown', e => {
   store.del('cues'); store.del('songStarts');   // left over from the earlier 6-cue version
   applyTheme(theme || DEFAULT_THEME);
   showLogo(store.get('logo', null) || 'logo.png');
+  const local = store.get('localList', null), cached = store.get('sharedList', null);
+  const start = (text, source) => { const p = parseSetList(text); if (p.cats.length) { CATS = p.cats; SONGS = p.songs; listSource = source; } };
+  if (local) start(local, 'local'); else if (cached) start(cached.text, 'shared-cached');
   $('redirect').textContent = REDIRECT;
   $('clientId').value = clientId();
   updateDeviceLabel();
   renderPads();
+  updateListInfo();
+  updateTokenInfo();
+  loadShared();   // picks up a list saved from another device
   await run(handleCallback);
   updateAuthUI();
   if (store.get('tokens') && !deviceId) run(refreshDevices);
