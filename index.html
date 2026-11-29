@@ -65,7 +65,6 @@ summary{cursor:pointer;font-family:Oswald,Impact,sans-serif;font-weight:500;text
 #status{font-size:13px;color:var(--gold);min-height:18px;padding:0 4px}
 textarea{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:220px;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0;tab-size:16}
 #listPreview{white-space:pre-wrap;margin-bottom:10px}
-h4{margin:18px 0 6px;font-size:14px}
 .hidden{display:none !important}
 </style>
 </head>
@@ -169,19 +168,10 @@ h4{margin:18px 0 6px;font-size:14px}
     <textarea id="listText" spellcheck="false" placeholder="1. Goal (Big Moments)&#10;Back in Black - AC/DC - 80s - 0:04 - Riff after the hi-hat&#10;Kickstart My Heart - Mötley Crüe - 80s - 0:15&#10;&#10;2. Penalty (Box Walks)&#10;Breaking the Law - Judas Priest - 80s - 0:00"></textarea>
     <div class="muted" id="listPreview"></div>
     <div class="row">
-      <button class="primary" id="saveGhBtn">Save to GitHub (all devices)</button>
-      <button class="ghost" id="applyLocalBtn">Use on this device only</button>
-      <button class="ghost hidden" id="useSharedBtn">Go back to the shared list</button>
+      <button class="primary" id="applyLocalBtn">Use this set list</button>
+      <button class="ghost hidden" id="useBuiltinBtn">Go back to the built-in list</button>
     </div>
-    <p class="muted">Using a new list replaces the ⏱ start-time marks on this device. To keep your marks, load the current list into the box first and edit that.</p>
-    <h4>Saving to GitHub</h4>
-    <p class="muted">Needs a GitHub token, pasted once on each device you save from. On github.com open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>, choose <b>Only select repositories</b> → <span id="repoName"></span>, set <b>Repository permissions → Contents</b> to <b>Read and write</b>, generate it, and paste it here. It is kept in this browser only.</p>
-    <div class="row">
-      <input type="password" id="ghToken" placeholder="GitHub token" autocomplete="off">
-      <button id="saveTokenBtn">Save token</button>
-      <button class="ghost" id="forgetTokenBtn">Forget token</button>
-    </div>
-    <div class="muted" id="tokenInfo" style="margin-top:6px"></div>
+    <p class="muted">The set list is saved on this device only, so paste it on each device you use. Using a new list replaces the ⏱ start-time marks on this device. To keep your marks, load the current list into the box first and edit that.</p>
   </details>
 
   <details class="card" id="lookCard">
@@ -1086,7 +1076,7 @@ async function doSearch(){
   });
 }
 
-/* ---------- Set list: paste it, use it on this device, or share it through GitHub ---------- */
+/* ---------- Set list: paste one and keep it on this device ---------- */
 const TIME_RE = /^\d{1,2}:\d{2}$/;
 const KNOWN_CATS = [   // [name pattern, id, pad label, mode, highlighted]
   [/warm/i, 'warmup', 'WARMUP', 'list'],
@@ -1171,10 +1161,9 @@ function useList(p, source){
 }
 function updateListInfo(){
   const n = CATS.reduce((sum, c) => sum + SONGS[c.id].length, 0);
-  const where = {builtin: 'the list built into this page', local: 'a list saved on this device only (not on GitHub)',
-    shared: 'the shared list from GitHub', 'shared-cached': 'the shared list from GitHub (saved copy)'}[listSource];
+  const where = listSource === 'local' ? 'your set list saved on this device' : 'the list built into this page';
   $('listInfo').textContent = 'Using ' + where + ': ' + CATS.length + ' categories, ' + n + ' songs.';
-  $('useSharedBtn').classList.toggle('hidden', listSource !== 'local');
+  $('useBuiltinBtn').classList.toggle('hidden', listSource !== 'local');
 }
 function checkList(){
   const text = $('listText').value;
@@ -1190,73 +1179,7 @@ function applyLocal(){
   store.set('localList', $('listText').value);
   cueStarts = {}; store.set('cueStarts', cueStarts);
   useList(p, 'local');
-  setStatus('This set list is now in use on this device. Press Save to GitHub to send it to your other devices.');
-}
-
-function defaultRepo(){
-  const host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
-  const seg = location.pathname.split('/').filter(Boolean)[0];
-  return host && seg && !/\.html?$/i.test(seg) ? host[1] + '/' + seg : 'andyc50/spotify-player';
-}
-function b64encode(s){
-  const b = new TextEncoder().encode(s);
-  let out = '';
-  for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode(...b.subarray(i, i + 0x8000));
-  return btoa(out);
-}
-function b64decode(s){ return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0))); }
-function ghFile(opts = {}, token){
-  const headers = {'Accept': 'application/vnd.github+json'};
-  if (token) headers.Authorization = 'Bearer ' + token;
-  if (opts.body) headers['Content-Type'] = 'application/json';
-  return fetch('https://api.github.com/repos/' + defaultRepo() + '/contents/setlist.txt', {...opts, headers, cache: 'no-store'});
-}
-function ghError(status){
-  if (status === 401) return new Error('GitHub did not accept the token. It may have expired; make a new one and paste it in.');
-  if (status === 403 || status === 404) return new Error('The token can\'t write to ' + defaultRepo() + '. Give it Contents: Read and write on that repository.');
-  if (status === 409 || status === 422) return new Error('GitHub has a newer copy of the set list. Press Save to GitHub again.');
-  return new Error('GitHub error ' + status + '.');
-}
-async function loadShared(){
-  try {
-    const r = await ghFile();
-    if (!r.ok) return false;
-    const j = JSON.parse(await r.text());
-    const text = b64decode(j.content);
-    const prev = store.get('sharedList', null);
-    store.set('sharedList', {text, sha: j.sha});
-    if (store.get('localList', null)) return true;   // a device-only list stays in charge here
-    const p = parseSetList(text);
-    if (!p.cats.length) return false;
-    if (!prev || prev.text !== text) { cueStarts = {}; store.set('cueStarts', cueStarts); }   // the shared list changed
-    useList(p, 'shared');
-    return true;
-  } catch (e) { return false; }
-}
-async function saveToGitHub(){
-  const token = store.get('ghToken', '');
-  if (!token) throw new Error('Paste your GitHub token under "Saving to GitHub" and press Save token first.');
-  const p = checkList();
-  const text = $('listText').value.replace(/\r\n/g, '\n');
-  setStatus('Saving the set list to GitHub…');
-  let sha = null;
-  const g = await ghFile({}, token);
-  if (g.ok) sha = JSON.parse(await g.text()).sha;
-  else if (g.status !== 404) throw ghError(g.status);
-  const body = {message: 'Update set list from the game player', content: b64encode(text)};
-  if (sha) body.sha = sha;
-  const r = await ghFile({method: 'PUT', body: JSON.stringify(body)}, token);
-  if (!r.ok) throw ghError(r.status);
-  const j = JSON.parse(await r.text());
-  store.set('sharedList', {text, sha: j.content && j.content.sha});
-  store.del('localList');
-  cueStarts = {}; store.set('cueStarts', cueStarts);
-  useList(p, 'shared');
-  setStatus('Saved to GitHub. Your other devices get this list when they open or reload the page.');
-}
-function updateTokenInfo(){
-  $('repoName').textContent = defaultRepo();
-  $('tokenInfo').textContent = store.get('ghToken', '') ? 'A token is saved on this device.' : 'No token saved on this device.';
+  setStatus('This set list is now in use and saved on this device.');
 }
 
 /* ---------- Layout / events ---------- */
@@ -1299,21 +1222,12 @@ $('themeReset').onclick = () => { theme = null; store.del('theme'); applyTheme(D
 $('exportBtn').onclick = () => { $('listText').value = listToText(); $('listPreview').textContent = ''; setStatus('The current set list is in the box. Your ⏱ marks are included as start times.'); };
 $('checkBtn').onclick = () => run(async () => { checkList(); setStatus('Set list checked. Details are under the box.'); });
 $('applyLocalBtn').onclick = () => run(async () => applyLocal());
-$('saveGhBtn').onclick = () => run(saveToGitHub);
-$('useSharedBtn').onclick = () => run(async () => {
+$('useBuiltinBtn').onclick = () => {
   store.del('localList');
-  const cached = store.get('sharedList', null);
-  const p = cached && parseSetList(cached.text);
-  if (p && p.cats.length) useList(p, 'shared-cached'); else useList({cats: BUILTIN_CATS, songs: BUILTIN_SONGS}, 'builtin');
-  await loadShared();
-  setStatus('Back on the shared set list.');
-});
-$('saveTokenBtn').onclick = () => {
-  const t = $('ghToken').value.trim();
-  if (!t) return setStatus('Paste the token into the box first.');
-  store.set('ghToken', t); $('ghToken').value = ''; updateTokenInfo(); setStatus('GitHub token saved on this device.');
+  cueStarts = {}; store.set('cueStarts', cueStarts);
+  useList({cats: BUILTIN_CATS, songs: BUILTIN_SONGS}, 'builtin');
+  setStatus('Back on the list built into this page.');
 };
-$('forgetTokenBtn').onclick = () => { store.del('ghToken'); updateTokenInfo(); setStatus('GitHub token removed from this device.'); };
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1332,16 +1246,14 @@ document.addEventListener('keydown', e => {
   store.del('cues'); store.del('songStarts');   // left over from the earlier 6-cue version
   applyTheme(theme || DEFAULT_THEME);
   showLogo(store.get('logo', null) || 'logo.png');
-  const local = store.get('localList', null), cached = store.get('sharedList', null);
-  const start = (text, source) => { const p = parseSetList(text); if (p.cats.length) { CATS = p.cats; SONGS = p.songs; listSource = source; } };
-  if (local) start(local, 'local'); else if (cached) start(cached.text, 'shared-cached');
+  store.del('sharedList'); store.del('ghToken');   // left over from when set lists could be saved to GitHub
+  const local = store.get('localList', null);
+  if (local) { const p = parseSetList(local); if (p.cats.length) { CATS = p.cats; SONGS = p.songs; listSource = 'local'; } }
   $('redirect').textContent = REDIRECT;
   $('clientId').value = clientId();
   updateDeviceLabel();
   renderPads();
   updateListInfo();
-  updateTokenInfo();
-  loadShared();   // picks up a list saved from another device
   await run(handleCallback);
   updateAuthUI();
   if (store.get('tokens') && !deviceId) run(refreshDevices);
