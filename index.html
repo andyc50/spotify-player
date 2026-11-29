@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hockey Game Music Player</title>
+<style>
+:root{--bg:#0b1622;--panel:#122235;--line:#22405e;--ice:#9fd8ff;--red:#e63946;--gold:#ffc53d;--text:#eaf4ff;--muted:#8aa3bd}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#18344f,var(--bg) 60%);color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}
+h1 span{color:var(--red)}
+main{max-width:960px;margin:0 auto;padding:24px;display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+h3{margin:0 0 12px}
+button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 16px;background:var(--line);color:var(--text)}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--red);font-weight:700}
+button.ghost{background:transparent;border:1px solid var(--line)}
+input:not([type]),input[type=text],select{font:inherit;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;flex:1;min-width:0}
+a{color:var(--ice)}
+code{background:#0b1622;padding:2px 6px;border-radius:6px;word-break:break-all}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+#nowrap{display:flex;align-items:center;gap:16px}
+#art{width:80px;height:80px;border-radius:10px;background:#0b1622;object-fit:cover;flex:none}
+.meta{min-width:0;flex:1}
+#title{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#artist{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;background:#0b1622;border-radius:3px;overflow:hidden;margin-top:14px}
+#progress{height:100%;width:0;background:var(--ice)}
+#playBtn{min-width:64px;font-size:18px}
+.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pad{background:#0f1d2e;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:130px}
+.pad.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.pad .label{font-size:17px;font-weight:800;letter-spacing:.5px}
+.pad.goal .label{color:var(--red)}
+.pad .track{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pad.empty .track{font-style:italic}
+.pad .btns{margin-top:auto;display:flex;gap:8px}
+.pad .btns button{padding:7px 12px;font-size:14px}
+.results{display:grid;gap:6px;margin-top:12px}
+.result{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:#0b1622;cursor:pointer;min-width:0}
+.result:hover{outline:1px solid var(--ice)}
+.result img{width:40px;height:40px;border-radius:6px;flex:none;background:#122235}
+.result div{min-width:0}
+.result b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#status{font-size:13px;color:var(--gold);min-height:18px;padding:0 4px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏒 Hockey <span>Game</span> Player</h1>
+  <div class="row">
+    <span id="acct" class="muted"></span>
+    <button class="ghost hidden" id="logoutBtn">Log out</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="loginCard">
+    <h3>Connect Spotify</h3>
+    <p class="muted">
+      1. Create a free app at <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>.<br>
+      2. In its settings, add this exact Redirect URI: <code id="redirect"></code><br>
+      3. Paste the app's Client ID below and log in. You need Spotify Premium to control playback.
+    </p>
+    <div class="row" style="margin-top:12px">
+      <input type="text" id="clientId" placeholder="Spotify Client ID">
+      <button class="primary" id="loginBtn">Log in with Spotify</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="deviceCard">
+    <h3>Playback device</h3>
+    <p class="muted">Open the Spotify app on your iPad and play anything once so it shows up here. Then pick it and press Use. Cues and controls will play on that device.</p>
+    <div class="row" style="margin-top:12px">
+      <select id="devices"><option>Press Refresh to find devices</option></select>
+      <button id="refreshDevices">Refresh</button>
+      <button class="primary" id="useDevice">Use</button>
+    </div>
+    <div class="muted" style="margin-top:8px">Current: <span id="deviceLabel">none</span></div>
+  </section>
+
+  <section class="card hidden" id="playerCard">
+    <div id="nowrap">
+      <img id="art" alt="">
+      <div class="meta">
+        <div id="title">Nothing playing</div>
+        <div id="artist"></div>
+      </div>
+    </div>
+    <div class="bar"><div id="progress"></div></div>
+    <div class="row" style="margin-top:14px">
+      <button id="prevBtn" title="Previous">⏮</button>
+      <button class="primary" id="playBtn" title="Play / pause">▶</button>
+      <button id="nextBtn" title="Next">⏭</button>
+      <button class="ghost" id="resumeBtn" title="Resume what was playing before the last cue (R)">↩ Resume</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="padsCard">
+    <h3>Game cues</h3>
+    <div class="pads" id="pads"></div>
+    <p class="muted" style="margin-top:12px">
+      Keys (on a keyboard): <b>1–6</b> fire a cue · <b>Space</b> play/pause · <b>N</b> next · <b>P</b> previous · <b>R</b> resume.
+      Firing a cue saves whatever was playing so <b>R</b> can bring it back. Volume: use the iPad's volume buttons.
+    </p>
+  </section>
+
+  <section class="card hidden" id="assignCard">
+    <div class="row between">
+      <h3 id="assignTitle">Set cue</h3>
+      <button class="ghost" id="closeAssign">Close</button>
+    </div>
+    <div class="row">
+      <input type="text" id="q" placeholder="Search a song, or paste a Spotify track / playlist / album link">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <div id="status"></div>
+</main>
+
+<script>
+const SCOPES = ['user-read-playback-state','user-modify-playback-state','user-read-currently-playing','user-read-private','user-read-email'];
+const REDIRECT = location.origin + location.pathname;
+const CUES = [
+  {id:'goal',    label:'GOAL',         key:'1', cls:'goal'},
+  {id:'penalty', label:'PENALTY',      key:'2'},
+  {id:'period',  label:'PERIOD START', key:'3'},
+  {id:'timeout', label:'TIMEOUT',      key:'4'},
+  {id:'hype',    label:'HYPE',         key:'5'},
+  {id:'final',   label:'FINAL',        key:'6'}
+];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k){ try { localStorage.removeItem(k); } catch {} }
+};
+const clientId = () => store.get('clientId', '');
+let cues = store.get('cues', {});
+let deviceId = store.get('deviceId', null);
+let deviceName = store.get('deviceName', '');
+let assigningId = null, lastState = null;
+let duration = 0, position = 0, posAt = 0, paused = true;
+
+function setStatus(msg){ $('status').textContent = msg || ''; }
+async function run(fn){ try { await fn(); } catch (e) { setStatus(e.message || String(e)); } }
+
+/* ---------- PKCE login ---------- */
+function rand(n){
+  const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+  return Array.from(crypto.getRandomValues(new Uint8Array(n)), x => a[x % a.length]).join('');
+}
+function b64url(buf){
+  return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function login(){
+  const id = $('clientId').value.trim();
+  if (!id) return setStatus('Paste your Spotify Client ID first.');
+  store.set('clientId', id);
+  const verifier = rand(64);
+  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  sessionStorage.setItem('pkce_verifier', verifier);
+  const p = new URLSearchParams({
+    client_id: id, response_type: 'code', redirect_uri: REDIRECT, scope: SCOPES.join(' '),
+    code_challenge_method: 'S256', code_challenge: challenge
+  });
+  location.href = 'https://accounts.spotify.com/authorize?' + p;
+}
+async function tokenRequest(body){
+  const r = await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body
+  });
+  if (!r.ok) throw new Error('Spotify login failed (' + r.status + '). Check the Client ID and Redirect URI.');
+  const j = await r.json();
+  const prev = store.get('tokens', {});
+  store.set('tokens', {
+    access: j.access_token,
+    refresh: j.refresh_token || prev.refresh,
+    expires: Date.now() + j.expires_in * 1000 - 60000
+  });
+}
+async function handleCallback(){
+  const q = new URLSearchParams(location.search);
+  if (!q.has('code') && !q.has('error')) return;
+  history.replaceState({}, '', location.pathname);
+  const verifier = sessionStorage.getItem('pkce_verifier');
+  if (q.has('error') || !verifier) return setStatus('Login was cancelled or failed.');
+  await tokenRequest(new URLSearchParams({
+    grant_type: 'authorization_code', code: q.get('code'), redirect_uri: REDIRECT,
+    client_id: clientId(), code_verifier: verifier
+  }));
+  sessionStorage.removeItem('pkce_verifier');
+}
+async function getToken(){
+  const t = store.get('tokens');
+  if (!t) throw new Error('Not logged in.');
+  if (Date.now() < t.expires) return t.access;
+  await tokenRequest(new URLSearchParams({grant_type: 'refresh_token', refresh_token: t.refresh, client_id: clientId()}));
+  return store.get('tokens').access;
+}
+function logout(){
+  store.del('tokens');
+  stopPolling();
+  updateAuthUI();
+  setStatus('Logged out.');
+}
+
+/* ---------- Spotify Web API ---------- */
+async function api(path, opts = {}){
+  const token = await getToken();
+  const headers = {'Authorization': 'Bearer ' + token};
+  if (opts.body) headers['Content-Type'] = 'application/json';
+  const r = await fetch('https://api.spotify.com/v1' + path, {...opts, headers});
+  if (r.status === 204) return null;
+  if (!r.ok) {
+    const t = await r.text();
+    if (r.status === 404 && /NO_ACTIVE_DEVICE|Device not found/i.test(t)) throw new Error('That device is not available. Open Spotify on the iPad, then press Refresh under Playback device.');
+    if (r.status === 403) throw new Error('Spotify refused that (403). Playback control needs Premium, and your account must be added to the app in the developer dashboard.');
+    throw new Error('Spotify error ' + r.status + ': ' + t.slice(0, 120));
+  }
+  return r.status === 200 ? r.json() : null;
+}
+const devQS = () => deviceId ? '?device_id=' + encodeURIComponent(deviceId) : '';
+
+/* ---------- Devices ---------- */
+function updateDeviceLabel(){
+  $('deviceLabel').textContent = deviceId ? deviceName : 'none';
+}
+async function refreshDevices(){
+  const d = await api('/me/player/devices');
+  const sel = $('devices');
+  sel.innerHTML = '';
+  if (!d || !d.devices.length) {
+    const o = document.createElement('option');
+    o.textContent = 'No devices found';
+    sel.appendChild(o);
+    return setStatus('Open Spotify on the iPad and start any song once, then press Refresh.');
+  }
+  d.devices.forEach(x => {
+    const o = document.createElement('option');
+    o.value = x.id;
+    o.dataset.name = x.name;
+    o.textContent = x.name + ' (' + x.type + ')' + (x.is_active ? ' · active' : '');
+    if (x.id === deviceId) o.selected = true;
+    sel.appendChild(o);
+  });
+  setStatus('Found ' + d.devices.length + ' device(s). Pick one and press Use.');
+}
+function useDevice(){
+  const sel = $('devices');
+  const opt = sel.options[sel.selectedIndex];
+  if (!opt || !sel.value) return setStatus('Press Refresh and pick a device first.');
+  deviceId = sel.value;
+  deviceName = opt.dataset.name || opt.textContent;
+  store.set('deviceId', deviceId);
+  store.set('deviceName', deviceName);
+  updateDeviceLabel();
+  setStatus('Using ' + deviceName + '.');
+  pollState();
+}
+
+/* ---------- Playback state (polled) ---------- */
+let pollTimer = null;
+function startPolling(){ if (!pollTimer) { pollState(); pollTimer = setInterval(pollState, 3000); } }
+function stopPolling(){ clearInterval(pollTimer); pollTimer = null; }
+
+async function pollState(){
+  if (!store.get('tokens')) return;
+  try {
+    renderState(await api('/me/player'));
+  } catch (e) { /* stay quiet between polls; actions show errors */ }
+}
+function renderState(s){
+  if (!s || !s.item) {
+    $('title').textContent = 'Nothing playing'; $('artist').textContent = ''; $('art').src = '';
+    paused = true; duration = 0; $('progress').style.width = '0%';
+    $('playBtn').textContent = '▶';
+    return;
+  }
+  const t = s.item;
+  $('title').textContent = t.name;
+  $('artist').textContent = (t.artists || []).map(a => a.name).join(', ');
+  $('art').src = ((t.album && t.album.images) || [])[0]?.url || '';
+  $('playBtn').textContent = s.is_playing ? '❚❚' : '▶';
+  paused = !s.is_playing; duration = t.duration_ms; position = s.progress_ms || 0; posAt = Date.now();
+}
+setInterval(() => {
+  if (!duration) return;
+  const p = paused ? position : position + (Date.now() - posAt);
+  $('progress').style.width = Math.min(100, p / duration * 100) + '%';
+}, 500);
+
+/* ---------- Controls ---------- */
+async function playItem(item, extra = {}){
+  if (!deviceId) throw new Error('Pick your iPad under Playback device first.');
+  const body = item.context ? {context_uri: item.context, ...extra} : {uris: [item.uri], ...extra};
+  await api('/me/player/play' + devQS(), {method: 'PUT', body: JSON.stringify(body)});
+  setTimeout(pollState, 700);
+}
+async function togglePlay(){
+  if (!deviceId) throw new Error('Pick your iPad under Playback device first.');
+  await api((paused ? '/me/player/play' : '/me/player/pause') + devQS(), {method: 'PUT'});
+  setTimeout(pollState, 500);
+}
+async function skip(dir){
+  if (!deviceId) throw new Error('Pick your iPad under Playback device first.');
+  await api('/me/player/' + dir + devQS(), {method: 'POST'});
+  setTimeout(pollState, 700);
+}
+async function snapshot(){
+  const s = await api('/me/player');
+  if (!s || !s.item) return;
+  const cur = s.item.uri;
+  const ctx = s.context && s.context.uri;
+  const isCue = Object.values(cues).some(c => c.uri === cur || (c.context && c.context === ctx));
+  if (!isCue) lastState = {context: ctx || null, track: cur, position: s.progress_ms || 0};
+}
+async function fire(id){
+  const cue = cues[id];
+  if (!cue) return setStatus('No track set for that cue. Click "Set" on its pad.');
+  document.querySelectorAll('.pad').forEach(p => p.classList.toggle('active', p.dataset.id === id));
+  await run(async () => { await snapshot(); await playItem(cue); setStatus('Playing ' + cue.name); });
+}
+async function resumePrevious(){
+  if (!lastState) return setStatus('Nothing to resume yet.');
+  const extra = {position_ms: lastState.position};
+  if (lastState.context) extra.offset = {uri: lastState.track};
+  const item = lastState.context ? {context: lastState.context} : {uri: lastState.track};
+  await run(() => playItem(item, extra));
+}
+
+/* ---------- Pads ---------- */
+function renderPads(){
+  const wrap = $('pads'); wrap.innerHTML = '';
+  CUES.forEach(c => {
+    const cue = cues[c.id];
+    const el = document.createElement('div');
+    el.className = 'pad ' + (c.cls || '') + (cue ? '' : ' empty');
+    el.dataset.id = c.id;
+
+    const label = document.createElement('div');
+    label.className = 'label';
+    label.textContent = c.label + '  [' + c.key + ']';
+    const track = document.createElement('div');
+    track.className = 'track';
+    track.textContent = cue ? cue.name + (cue.artist ? ' — ' + cue.artist : '') : 'No track set';
+
+    const btns = document.createElement('div');
+    btns.className = 'btns';
+    const play = document.createElement('button');
+    play.className = 'primary'; play.textContent = 'Play'; play.disabled = !cue;
+    play.onclick = () => fire(c.id);
+    const set = document.createElement('button');
+    set.className = 'ghost'; set.textContent = cue ? 'Change' : 'Set';
+    set.onclick = () => openAssign(c);
+    btns.append(play, set);
+
+    el.append(label, track, btns);
+    wrap.appendChild(el);
+  });
+}
+
+/* ---------- Assign tracks to cues ---------- */
+function openAssign(c){
+  assigningId = c.id;
+  $('assignTitle').textContent = 'Set cue: ' + c.label;
+  $('assignCard').classList.remove('hidden');
+  $('results').innerHTML = '';
+  $('q').value = '';
+  $('q').focus();
+  $('assignCard').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+function closeAssign(){ assigningId = null; $('assignCard').classList.add('hidden'); }
+function assignCue(cue){
+  if (!assigningId) return;
+  cues[assigningId] = cue;
+  store.set('cues', cues);
+  const label = CUES.find(c => c.id === assigningId).label;
+  setStatus(label + ' set to ' + cue.name);
+  closeAssign();
+  renderPads();
+}
+function parseLink(s){
+  const m = s.match(/spotify\.com\/(track|playlist|album)\/([A-Za-z0-9]+)/) || s.match(/^spotify:(track|playlist|album):([A-Za-z0-9]+)$/);
+  return m ? {type: m[1], id: m[2]} : null;
+}
+async function assignFromLink(type, id){
+  const uri = 'spotify:' + type + ':' + id;
+  let meta = {name: 'Pasted ' + type, artist: ''};
+  try {
+    const d = await api('/' + type + 's/' + id);
+    const imgs = d.images || (d.album && d.album.images) || [];
+    meta = {
+      name: d.name,
+      artist: d.artists ? d.artists.map(a => a.name).join(', ') : ((d.owner && d.owner.display_name) || ''),
+      art: (imgs[imgs.length - 1] || imgs[0] || {}).url || ''
+    };
+  } catch (e) { /* keep the generic name; the cue still plays */ }
+  assignCue(type === 'track' ? {uri, ...meta} : {context: uri, ...meta});
+}
+async function doSearch(){
+  const q = $('q').value.trim();
+  if (!q) return;
+  const link = parseLink(q);
+  if (link) return run(() => assignFromLink(link.type, link.id));
+  await run(async () => {
+    const d = await api('/search?type=track&limit=8&q=' + encodeURIComponent(q));
+    const box = $('results'); box.innerHTML = '';
+    d.tracks.items.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'result';
+      const img = document.createElement('img');
+      img.src = (t.album.images[t.album.images.length - 1] || {}).url || '';
+      img.alt = '';
+      const txt = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = t.name;
+      const s = document.createElement('small'); s.textContent = t.artists.map(a => a.name).join(', ') + ' · ' + t.album.name;
+      txt.append(b, s);
+      row.append(img, txt);
+      row.onclick = () => assignCue({uri: t.uri, name: t.name, artist: t.artists.map(a => a.name).join(', '), art: img.src});
+      box.appendChild(row);
+    });
+    if (!d.tracks.items.length) setStatus('No results for that search.');
+  });
+}
+
+/* ---------- Layout / events ---------- */
+function updateAuthUI(){
+  const on = !!store.get('tokens');
+  $('loginCard').classList.toggle('hidden', on);
+  ['deviceCard','playerCard','padsCard'].forEach(id => $(id).classList.toggle('hidden', !on));
+  $('logoutBtn').classList.toggle('hidden', !on);
+  $('acct').textContent = on ? 'Connected to Spotify' : '';
+  if (!on) closeAssign(); else startPolling();
+}
+
+$('loginBtn').onclick = login;
+$('logoutBtn').onclick = logout;
+$('refreshDevices').onclick = () => run(refreshDevices);
+$('useDevice').onclick = useDevice;
+$('closeAssign').onclick = closeAssign;
+$('searchBtn').onclick = doSearch;
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+$('playBtn').onclick = () => run(togglePlay);
+$('prevBtn').onclick = () => run(() => skip('previous'));
+$('nextBtn').onclick = () => run(() => skip('next'));
+$('resumeBtn').onclick = resumePrevious;
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, select')) return;
+  const cue = CUES.find(c => c.key === e.key);
+  if (cue) return fire(cue.id);
+  if (e.code === 'Space') { e.preventDefault(); run(togglePlay); }
+  else if (e.key === 'n' || e.key === 'N') run(() => skip('next'));
+  else if (e.key === 'p' || e.key === 'P') run(() => skip('previous'));
+  else if (e.key === 'r' || e.key === 'R') resumePrevious();
+});
+
+/* ---------- Start ---------- */
+(async function init(){
+  $('redirect').textContent = REDIRECT;
+  $('clientId').value = clientId();
+  updateDeviceLabel();
+  renderPads();
+  await run(handleCallback);
+  updateAuthUI();
+  if (store.get('tokens') && !deviceId) run(refreshDevices);
+})();
+</script>
+</body>
+</html>
