@@ -2,200 +2,298 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a12">
 <title>Antigonish Bulldogs Game Music</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1622;--panel:#122235;--line:#22405e;--accent:#e63946;--accent2:#9fd8ff;--on-accent:#ffffff;--gold:#ffc53d;--text:#eaf4ff;--muted:#8aa3bd}
+:root{
+  --accent:#e63946; --accent2:#9fd8ff; --on-accent:#fff;
+  --base:#070a12;
+  --label:#f4f6fb; --label2:rgba(235,239,247,.66); --label3:rgba(235,239,247,.44);
+  --glass-a:.5;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at top,color-mix(in srgb,var(--accent) 28%,var(--bg)),var(--bg) 60%);background-attachment:fixed;color:var(--text);min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 24px;border-bottom:3px solid var(--accent);background:rgba(0,0,0,.25)}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-#logo{height:64px;width:auto;max-width:140px;object-fit:contain}
-.brand h1{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:700;font-size:26px;letter-spacing:1px;margin:0;text-transform:uppercase;line-height:1.05}
-.brand h1 span{display:block;color:var(--accent2);font-size:14px;letter-spacing:3px;font-weight:500}
-main{max-width:1040px;margin:0 auto;padding:24px;display:grid;gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-h3{margin:0 0 12px;font-family:Oswald,Impact,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px}
-button,.filebtn{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 16px;background:var(--line);color:var(--text)}
-button:hover,.filebtn:hover{filter:brightness(1.15)}
-button:disabled{opacity:.4;cursor:not-allowed}
-button.primary{background:var(--accent);color:var(--on-accent);font-weight:700}
-button.ghost,.filebtn{background:transparent;border:1px solid var(--line);color:var(--text)}
-.filebtn{position:relative;display:inline-block}
-.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-input:not([type]),input[type=text],input[type=password],select{font:inherit;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;flex:1;min-width:0}
-input[type=color]{width:48px;height:38px;border:1px solid var(--line);border-radius:8px;background:#0b1622;padding:2px;cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--label);background:var(--base);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+body.sheet-open{overflow:hidden}
+/* team-colour light behind the glass */
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(55% 45% at 10% -8%, color-mix(in srgb,var(--accent) 62%,transparent), transparent 72%),
+    radial-gradient(42% 38% at 96% 8%, color-mix(in srgb,var(--accent2) 30%,transparent), transparent 72%),
+    radial-gradient(75% 55% at 50% 118%, color-mix(in srgb,var(--accent) 38%,transparent), transparent 72%),
+    var(--base)}
+/* Liquid Glass surface: frosted fill, top highlight, hairline edge */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,0) 42%),rgba(24,30,44,var(--glass-a));
+  -webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05),0 20px 44px -16px rgba(0,0,0,.6)}
+@media (prefers-reduced-transparency: reduce){
+  :root{--glass-a:.97}
+  .glass,#status{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 a{color:var(--accent2)}
-code{background:#0b1622;padding:2px 6px;border-radius:6px;word-break:break-all}
+code{font:13px var(--mono);background:rgba(255,255,255,.1);padding:2px 6px;border-radius:6px;word-break:break-all}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.between{justify-content:space-between}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-summary{cursor:pointer;font-family:Oswald,Impact,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:17px}
-#nowrap{display:flex;align-items:center;gap:16px}
-#art{width:80px;height:80px;border-radius:10px;background:#0b1622;object-fit:cover;flex:none}
-.meta{min-width:0;flex:1}
-#title{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#artist{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:6px;background:#0b1622;border-radius:3px;overflow:hidden;margin-top:14px}
-#progress{height:100%;width:0;background:var(--accent2)}
-#playBtn{min-width:64px;font-size:18px}
-.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.pad{background:#0f1d2e;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px;min-height:170px;min-width:0}
-.pad.hot{border-top-color:var(--accent2)}
-.pad.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
-.pad .label{font-family:Oswald,Impact,sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;line-height:1.1}
-.pad .label small{color:var(--muted);font-size:13px;font-weight:500;margin-left:6px}
-.pad .sub{font-size:11px;color:var(--muted)}
-.pad .track{font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pad .start{font-size:12px;color:var(--accent2);font-variant-numeric:tabular-nums}
-.pad .btns{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px}
-.pad .btns button{padding:7px 12px;font-size:14px}
-.results{display:grid;gap:6px;margin-top:12px}
-.result{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:#0b1622;cursor:pointer;min-width:0}
-.result:hover{outline:1px solid var(--accent2)}
-.result.current{outline:2px solid var(--gold)}
-.result img{width:40px;height:40px;border-radius:6px;flex:none;background:#122235}
-.result div{min-width:0}
-.result b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.result small{color:var(--muted);display:block;line-height:1.4}
-.result button{flex:none;padding:6px 10px}
-#status{font-size:13px;color:var(--gold);min-height:18px;padding:0 4px}
-textarea{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:220px;background:#0b1622;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0;tab-size:16}
-#listPreview{white-space:pre-wrap;margin-bottom:10px}
 .hidden{display:none !important}
+
+/* toolbar */
+.toolbar{position:sticky;top:max(12px,env(safe-area-inset-top));z-index:20;width:calc(100% - 24px);max-width:1040px;margin:12px auto 0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;border-radius:26px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+#logo{height:46px;width:auto;max-width:96px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.brand h1{margin:0;font:700 20px/1.1 var(--display);letter-spacing:-.015em}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--label2)}
+.conn{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--label2)}
+.conn::before{content:"";width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 3px rgba(52,199,89,.2)}
+.conn:empty{display:none}
+
+/* layout */
+main{max-width:1040px;margin:0 auto;padding:18px 12px 40px;display:grid;gap:16px}
+body.authed main{padding-bottom:150px}
+.section{padding:20px 20px 22px;border-radius:30px}
+.section h2,.section>summary{margin:0;font:700 22px/1.2 var(--display);letter-spacing:-.015em}
+.lead{margin:4px 0 16px;color:var(--label2);font-size:14px;max-width:72ch}
+.hint{margin:14px 0 0;color:var(--label3);font-size:13px;max-width:80ch}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.steps{margin:0 0 16px;padding-left:20px;color:var(--label2);font-size:14px;line-height:1.7}
+details.section>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+details.section>summary::-webkit-details-marker{display:none}
+details.section>summary::after{content:"";width:9px;height:9px;margin-right:6px;border-right:2.5px solid var(--label2);border-bottom:2.5px solid var(--label2);transform:rotate(-45deg);transition:transform .2s ease}
+details[open].section>summary::after{transform:rotate(45deg)}
+details.section[open]>summary{margin-bottom:8px}
+
+/* controls */
+button,.filebtn{position:relative;font:600 15px/1 var(--sans);color:var(--label);cursor:pointer;border:0;border-radius:999px;padding:11px 18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .12s ease,filter .12s ease}
+button:hover,.filebtn:hover{filter:brightness(1.14)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{color:var(--on-accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 72%,#fff) 0%,var(--accent) 55%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.12),0 8px 20px -8px color-mix(in srgb,var(--accent) 85%,transparent)}
+.filebtn{display:inline-block}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+input:not([type]),input[type=text],input[type=password],select,textarea{font:15px/1.3 var(--sans);color:var(--label);background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 14px;flex:1;min-width:0}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;
+  background:rgba(0,0,0,.28) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9cfdb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+textarea{display:block;width:100%;min-height:230px;margin:12px 0;font:13px/1.55 var(--mono);tab-size:16}
+input[type=range]{accent-color:var(--accent2);width:200px}
+input[type=color]{-webkit-appearance:none;appearance:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.35)}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+button:focus-visible,.filebtn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.field-label{color:var(--label2);font-size:14px}
+
+/* cue pads */
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.pad{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:178px;padding:16px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.08)}
+.pad.hot{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 36%,transparent),color-mix(in srgb,var(--accent) 10%,transparent))}
+.pad.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 2px var(--accent2),0 0 30px -6px var(--accent2)}
+.pad .label{font:700 19px/1.15 var(--display);letter-spacing:-.01em;text-transform:capitalize;padding-right:40px}
+.kbd{position:absolute;top:14px;right:14px;min-width:26px;height:26px;padding:0 7px;border-radius:8px;display:grid;place-items:center;
+  font:600 13px/1 var(--sans);color:var(--label2);background:rgba(255,255,255,.08);box-shadow:inset 0 -2px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.13)}
+.pad .sub{font-size:12px;color:var(--label3)}
+.pad .track{margin-top:6px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--label2)}
+.time{flex:none;padding:5px 9px;border-radius:999px;font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--accent2);background:color-mix(in srgb,var(--accent2) 16%,transparent)}
+.note{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.explicit{flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font:700 10px/1 var(--sans);color:var(--base);background:var(--label2)}
+.pad .btns{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.pad .btns button{padding:9px 14px;font-size:14px}
+.pad .btns button.icon{width:36px;padding:0;display:grid;place-items:center;font-size:15px}
+
+/* lists in the song sheet */
+.results{display:grid;gap:6px;margin-top:12px}
+.result{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05);cursor:pointer}
+.result:hover{background:rgba(255,255,255,.1)}
+.result.current{background:color-mix(in srgb,var(--accent2) 12%,transparent);box-shadow:inset 0 0 0 2px var(--accent2)}
+.result img{width:44px;height:44px;border-radius:10px;flex:none;background:rgba(255,255,255,.08)}
+.result .txt{flex:1;min-width:0}
+.result b{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result small{display:block;margin-top:2px;font-size:13px;color:var(--label2)}
+.result button{flex:none;width:40px;height:40px;padding:0;font-size:15px}
+
+/* floating now-playing bar */
+.dock{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(1016px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:32px;--glass-a:.62}
+#art{width:56px;height:56px;flex:none;border-radius:14px;object-fit:cover;background:rgba(255,255,255,.08);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.np{flex:1;min-width:0}
+#title{font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#artist{font-size:13px;color:var(--label2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;margin-top:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+#progress{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.transport{display:flex;align-items:center;gap:8px;flex:none}
+.transport button{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:15px}
+.transport #playBtn{width:54px;height:54px;font-size:18px}
+.transport #resumeBtn{width:auto;padding:0 16px;font-size:14px}
+@media (max-width:640px){.dock{flex-wrap:wrap;border-radius:26px}.transport{width:100%;justify-content:center}body.authed main{padding-bottom:210px}}
+
+/* status pop-up above the bar */
+#status{position:fixed;z-index:40;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(680px,calc(100% - 32px));
+  padding:11px 16px;border-radius:18px;font-size:14px;line-height:1.35;color:var(--label);cursor:pointer;
+  background:rgba(22,28,40,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.5);transition:opacity .25s ease,transform .25s ease}
+body.authed #status{bottom:calc(112px + env(safe-area-inset-bottom))}
+#status.err{box-shadow:inset 0 0 0 1px rgba(255,69,58,.65),0 12px 30px rgba(0,0,0,.5)}
+#status:empty,#status.faded{opacity:0;pointer-events:none;transform:translate(-50%,8px)}
+@media (max-width:640px){body.authed #status{bottom:calc(176px + env(safe-area-inset-bottom))}}
+
+/* song sheet */
+.scrim{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:24px 12px 0;background:rgba(0,0,0,.45)}
+.sheet{width:min(720px,100%);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 20px 28px;border-radius:30px 30px 0 0;--glass-a:.9}
+.grabber{width:38px;height:5px;margin:4px auto 10px;border-radius:3px;background:rgba(255,255,255,.3)}
+.sheet .head{align-items:center}
+.sheet h2{margin:0;font:700 20px/1.2 var(--display);letter-spacing:-.015em}
+@media (min-width:760px){.scrim{align-items:center;padding:24px}.sheet{border-radius:30px}.grabber{display:none}.sheet{padding-top:20px}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
-<header>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="toolbar glass">
   <div class="brand">
     <img id="logo" class="hidden" alt="Antigonish Bulldogs logo">
-    <h1>Antigonish Bulldogs<span>Game Night Music</span></h1>
+    <div><h1>Antigonish Bulldogs</h1><p>Game Night Music</p></div>
   </div>
   <div class="row">
-    <span id="acct" class="muted"></span>
-    <button class="ghost hidden" id="logoutBtn">Log out</button>
+    <span id="acct" class="conn"></span>
+    <button class="hidden" id="logoutBtn">Log out</button>
   </div>
 </header>
 
 <main>
-  <section class="card" id="loginCard">
-    <h3>Connect Spotify</h3>
-    <p class="muted">
-      1. Create a free app at <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>.<br>
-      2. In its settings, add this exact Redirect URI: <code id="redirect"></code><br>
-      3. Paste the app's Client ID below and log in. You need Spotify Premium to control playback.
-    </p>
-    <div class="row" style="margin-top:12px">
+  <section class="section glass" id="loginCard">
+    <h2>Connect Spotify</h2>
+    <p class="lead">You need Spotify Premium to control playback.</p>
+    <ol class="steps">
+      <li>Create a free app at <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>.</li>
+      <li>In its settings, add this exact Redirect URI: <code id="redirect"></code></li>
+      <li>Paste the app's Client ID below and log in.</li>
+    </ol>
+    <div class="row">
       <input type="text" id="clientId" placeholder="Spotify Client ID">
       <button class="primary" id="loginBtn">Log in with Spotify</button>
     </div>
   </section>
 
-  <section class="card hidden" id="deviceCard">
-    <h3>Playback device</h3>
-    <p class="muted">Open the Spotify app on the device that plays through the arena speakers and play anything once so it shows up here. Then pick it and press Use.</p>
-    <div class="row" style="margin-top:12px">
+  <section class="section glass hidden" id="padsCard">
+    <div class="head">
+      <div>
+        <h2>Cues</h2>
+        <p class="lead" style="margin-bottom:0">Press Play, or the cue's number key. Warmup and Zamboni play their whole list in order.</p>
+      </div>
+      <button id="resetBtn" title="Reset pads to the first song in each category">Reset pads</button>
+    </div>
+    <div class="pads" id="pads"></div>
+    <p class="hint">Keyboard: Space plays or pauses, N skips ahead, P goes back, R resumes what was playing before the last cue. Use the device's buttons for volume.</p>
+  </section>
+
+  <section class="section glass hidden" id="deviceCard">
+    <h2>Playback device</h2>
+    <p class="lead">Open Spotify on the device connected to the arena speakers and play anything once so it shows up here.</p>
+    <div class="row">
       <select id="devices"><option>Press Refresh to find devices</option></select>
       <button id="refreshDevices">Refresh</button>
       <button class="primary" id="useDevice">Use</button>
     </div>
-    <div class="muted" style="margin-top:8px">Current: <span id="deviceLabel">none</span></div>
+    <p class="hint">Current: <span id="deviceLabel">none</span></p>
   </section>
 
-  <section class="card hidden" id="playerCard">
-    <div id="nowrap">
-      <img id="art" alt="">
-      <div class="meta">
-        <div id="title">Nothing playing</div>
-        <div id="artist"></div>
-      </div>
-    </div>
-    <div class="bar"><div id="progress"></div></div>
-    <div class="row" style="margin-top:14px">
-      <button id="prevBtn" title="Previous">⏮</button>
-      <button class="primary" id="playBtn" title="Play / pause">▶</button>
-      <button id="nextBtn" title="Next">⏭</button>
-      <button class="ghost" id="resumeBtn" title="Resume what was playing before the last cue (R)">↩ Resume</button>
-    </div>
-  </section>
-
-  <section class="card hidden" id="padsCard">
-    <h3>Game cues</h3>
-    <div class="pads" id="pads"></div>
-    <div class="row" style="margin-top:12px">
-      <button class="ghost" id="resetBtn">Reset pads to the first song in each category</button>
-    </div>
-    <p class="muted" style="margin-top:12px">
-      Keys: <b>1–8</b> fire a cue · <b>Space</b> play/pause · <b>N</b> next · <b>P</b> previous · <b>R</b> resume.
-      Warmup and Zamboni play their whole list in order. Every other pad plays one song from its start point.
-      Firing a cue saves what was playing so <b>R</b> can bring it back. Volume: use the device's volume buttons.
-    </p>
-  </section>
-
-  <section class="card hidden" id="assignCard">
-    <div class="row between">
-      <h3 id="assignTitle">Choose song</h3>
-      <button class="ghost" id="closeAssign">Close</button>
-    </div>
-    <p class="muted" id="assignNote"></p>
-    <div class="muted">Click a song to use it, ▶ to hear it from its start point, ⏱ to save where it's playing now as its start point.</div>
-    <div class="results" id="suggestions"></div>
-    <div class="muted" style="margin-top:18px">Or search Spotify for any song, or paste a Spotify link:</div>
-    <div class="row" style="margin-top:8px">
-      <input type="text" id="q" placeholder="Search a song, or paste a Spotify track / playlist / album link">
-      <button id="searchBtn">Search</button>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <span class="muted">Start at (seconds) for a searched song:</span>
-      <input type="text" id="startAt" value="0" style="flex:0 0 90px">
-    </div>
-    <div class="results" id="results"></div>
-  </section>
-
-  <div id="status"></div>
-
-  <details class="card" id="listCard">
+  <details class="section glass" id="listCard">
     <summary>Set list</summary>
-    <p class="muted" id="listInfo" style="margin-top:12px"></p>
-    <p class="muted">Paste a list laid out like your set list document: a category heading line, such as <code>2. Period Start (Faceoff Buildup)</code>, then one song per line with Song, Artist, Era, Start and Cue Note. Separate the columns with tabs (pasting a table from Word or Google Docs does this), or with <code> - </code> or <code> | </code>. Start times are minutes:seconds, like <code>1:35</code>. Warmup, Zamboni and Intermission play their whole list; other categories play one song. The first 9 categories get keys 1–9.</p>
-    <div class="row">
-      <button class="ghost" id="exportBtn">Load the current list into the box</button>
-      <button class="ghost" id="checkBtn">Check</button>
+    <p class="lead" id="listInfo"></p>
+    <p class="hint" style="margin-top:0">Paste a list laid out like your set list document: a category heading line, such as <code>2. Period Start (Faceoff Buildup)</code>, then one song per line with Song, Artist, Era, Start and Cue Note. Separate the columns with tabs (pasting a table from Word or Google Docs does this), or with <code> - </code> or <code> | </code>. Start times are minutes:seconds, like <code>1:35</code>. Warmup, Zamboni and Intermission play their whole list; other categories play one song. The first 9 categories get keys 1–9.</p>
+    <div class="row" style="margin-top:14px">
+      <button id="exportBtn">Load the current list</button>
+      <button id="checkBtn">Check</button>
     </div>
     <textarea id="listText" spellcheck="false" placeholder="1. Goal (Big Moments)&#10;Back in Black - AC/DC - 80s - 0:04 - Riff after the hi-hat&#10;Kickstart My Heart - Mötley Crüe - 80s - 0:15&#10;&#10;2. Penalty (Box Walks)&#10;Breaking the Law - Judas Priest - 80s - 0:00"></textarea>
-    <div class="muted" id="listPreview"></div>
+    <div class="hint" id="listPreview" style="white-space:pre-wrap;margin:0 0 12px"></div>
     <div class="row">
       <button class="primary" id="applyLocalBtn">Use this set list</button>
-      <button class="ghost hidden" id="useBuiltinBtn">Go back to the built-in list</button>
+      <button class="hidden" id="useBuiltinBtn">Go back to the built-in list</button>
     </div>
-    <p class="muted">The set list is saved on this device only, so paste it on each device you use. Using a new list replaces the ⏱ start-time marks on this device. To keep your marks, load the current list into the box first and edit that.</p>
+    <p class="hint">The set list is saved on this device only, so paste it on each device you use. Using a new list replaces the ⏱ start-time marks on this device. To keep your marks, load the current list first and edit that.</p>
   </details>
 
-  <details class="card" id="lookCard">
-    <summary>Team look</summary>
+  <details class="section glass" id="lookCard">
+    <summary>Appearance</summary>
     <div class="row" style="margin-top:14px">
-      <span class="muted">Logo:</span>
+      <span class="field-label">Logo</span>
       <label class="filebtn">Choose logo file<input type="file" id="logoFile" accept="image/*"></label>
-      <button class="ghost" id="logoReset">Remove</button>
+      <button id="logoReset">Remove</button>
     </div>
-    <p class="muted">Or put the logo in the same folder as this page, named <code>logo.png</code>. Choosing a logo also takes the team colours from it.</p>
-    <div class="row">
-      <span class="muted">Main colour</span><input type="color" id="accentPick">
-      <span class="muted">Second colour</span><input type="color" id="accent2Pick">
-      <button class="ghost" id="logoColorsBtn">Use logo colours</button>
-      <button class="ghost" id="themeReset">Default colours</button>
+    <p class="hint">Or put the logo in the same folder as this page, named <code>logo.png</code>. Choosing a logo also takes the team colours from it.</p>
+    <div class="row" style="margin-top:16px">
+      <span class="field-label">Main colour</span><input type="color" id="accentPick" aria-label="Main colour">
+      <span class="field-label">Second colour</span><input type="color" id="accent2Pick" aria-label="Second colour">
+      <button id="logoColorsBtn">Use logo colours</button>
+      <button id="themeReset">Default colours</button>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <span class="field-label">Glass</span>
+      <span class="hint" style="margin:0">Clear</span>
+      <input type="range" id="glassSlider" min="0" max="100" step="1" aria-label="Glass: clear to tinted">
+      <span class="hint" style="margin:0">Tinted</span>
     </div>
   </details>
 </main>
+
+<div class="dock glass hidden" id="playerCard">
+  <img id="art" alt="">
+  <div class="np">
+    <div id="title">Nothing playing</div>
+    <div id="artist"></div>
+    <div class="bar"><div id="progress"></div></div>
+  </div>
+  <div class="transport">
+    <button id="prevBtn" title="Previous" aria-label="Previous">⏮</button>
+    <button class="primary" id="playBtn" title="Play / pause" aria-label="Play or pause">▶</button>
+    <button id="nextBtn" title="Next" aria-label="Next">⏭</button>
+    <button id="resumeBtn" title="Resume what was playing before the last cue (R)">↩ Resume</button>
+  </div>
+</div>
+
+<div class="scrim hidden" id="assignCard">
+  <div class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-labelledby="assignTitle">
+    <div class="grabber"></div>
+    <div class="head">
+      <h2 id="assignTitle">Choose song</h2>
+      <button class="primary" id="closeAssign">Done</button>
+    </div>
+    <p class="lead" id="assignNote"></p>
+    <p class="hint" style="margin-top:0">Tap a song to use it. ▶ plays it from its start point, ⏱ saves where it's playing now as its start point.</p>
+    <div class="results" id="suggestions"></div>
+    <p class="hint" style="margin-top:22px">Or search Spotify for any song, or paste a Spotify link.</p>
+    <div class="row" style="margin-top:8px">
+      <input type="text" id="q" placeholder="Search a song, or paste a Spotify track, playlist or album link">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="field-label">Start at (seconds) for a searched song</span>
+      <input type="text" id="startAt" value="0" style="flex:0 0 90px">
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+</div>
+
+<div id="status" role="status" aria-live="polite"></div>
 
 <script>
 const SCOPES = ['user-read-playback-state','user-modify-playback-state','user-read-currently-playing','user-read-private','user-read-email'];
 const REDIRECT = location.origin + location.pathname;
 
-// The set list built into the page. A list saved to GitHub or on this device replaces it.
+// The set list built into the page. A set list pasted on this device replaces it.
 const BUILTIN_CATS = [
  {
   "id": "warmup",
@@ -469,13 +567,24 @@ let deviceName = store.get('deviceName', '');
 let assigningId = null, lastState = null, activeList = null;
 let duration = 0, position = 0, posAt = 0, paused = true;
 
-function setStatus(msg){ $('status').textContent = msg || ''; }
-async function run(fn){ try { await fn(); } catch (e) { setStatus(e.message || String(e)); } }
+// Messages pop up above the now-playing bar. Problems stay until tapped; other messages fade after a few seconds.
+let statusTimer = null;
+function setStatus(msg, isErr){
+  const el = $('status');
+  el.textContent = msg || '';
+  el.classList.toggle('err', !!isErr);
+  el.classList.remove('faded');
+  clearTimeout(statusTimer);
+  if (msg && !isErr) statusTimer = setTimeout(() => el.classList.add('faded'), 6000);
+}
+async function run(fn){ try { await fn(); } catch (e) { setStatus(e.message || String(e), true); } }
 function fmtTime(sec){
   const s = Math.max(0, Math.round(Number(sec) || 0));
   return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 }
 function div(cls, text){ const d = document.createElement('div'); d.className = cls; d.textContent = text || ''; return d; }
+function span(cls, text){ const d = document.createElement('span'); d.className = cls; d.textContent = text || ''; return d; }
+function explicitBadge(){ const e = span('explicit', 'E'); e.title = 'Explicit'; e.setAttribute('aria-label', 'Explicit'); return e; }
 function btn(text, title, fn, cls){
   const b = document.createElement('button');
   b.className = cls || 'ghost'; b.textContent = text; if (title) b.title = title;
@@ -802,6 +911,7 @@ async function skip(dir){
 /* ---------- Songs and cues ---------- */
 const sKey = (catId, s) => catId + '|' + s.t + '|' + s.a;
 const catOf = id => CATS.find(c => c.id === id);
+const nice = c => c.label.toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase());   // "PERIOD START" -> "Period Start"
 function songByKey(key){ const id = key.split('|')[0]; return (SONGS[id] || []).find(s => sKey(id, s) === key); }
 function padCue(id){
   const c = cues[id];
@@ -889,12 +999,12 @@ async function fire(id){
     if (cat.mode === 'list') {
       const list = SONGS[id];
       const i = cue.key ? Math.max(0, list.findIndex(s => sKey(id, s) === cue.key)) : 0;
-      let uris = await resolveMany(list.slice(i).concat(list.slice(0, i)), cat.label);
+      let uris = await resolveMany(list.slice(i).concat(list.slice(0, i)), nice(cat));
       if (cue.uri) uris = [cue.uri, ...uris.filter(u => u !== cue.uri)];
-      if (!uris.length) throw new Error('Could not find any ' + cat.label + ' songs on Spotify.');
+      if (!uris.length) throw new Error('Could not find any ' + nice(cat) + ' songs on Spotify.');
       activeList = uris;
       await playItem({uris}, extra);
-      setStatus(cat.label + ': playing ' + uris.length + ' songs in order, starting with ' + cue.t + '.');
+      setStatus(nice(cat) + ': playing ' + uris.length + ' songs in order, starting with ' + cue.t + '.');
     } else {
       const uri = cue.uri || (await findTrack(cue.t, cue.a)).uri;
       const r = await playItem({uri}, extra);
@@ -928,7 +1038,7 @@ async function markPad(id){
   else { cue.start = sec; cues[id] = cue; store.set('cues2', cues); }
   renderPads();
   if (assigningId === id) renderSongList(id);
-  setStatus(catOf(id).label + ' will now start at ' + fmtTime(sec) + '.');
+  setStatus(nice(catOf(id)) + ' will now start at ' + fmtTime(sec) + '.');
 }
 
 /* ---------- Pads ---------- */
@@ -940,24 +1050,34 @@ function renderPads(){
     const el = div('pad' + (cat.hot ? ' hot' : ''));
     el.dataset.id = cat.id;
 
-    const label = div('label', cat.label);
-    if (cat.key) { const key = document.createElement('small'); key.textContent = '[' + cat.key + ']'; label.appendChild(key); }
+    const label = div('label', cat.label.toLowerCase());
     const sub = div('sub', cat.sub);
-    const track = div('track', (cat.mode === 'list' ? 'Starts with: ' : '') + cue.t + (cue.a ? ' — ' + cue.a : ''));
+    const track = div('track', (cat.mode === 'list' ? 'Starts with ' : '') + cue.t + (cue.a ? ' — ' + cue.a : ''));
     track.title = track.textContent;
-    const startTxt = cat.mode === 'list'
-      ? 'Plays all ' + SONGS[cat.id].length + ' songs in order'
-      : [cue.context ? 'Plays the playlist/album' : 'Starts at ' + fmtTime(cueStart(cue)), cueNote(cue), known && known.explicit ? 'Explicit' : ''].filter(Boolean).join(' · ');
-    const start = div('start', startTxt);
+    const meta = div('meta');
+    if (cat.mode === 'list') meta.append(span('note', 'Plays all ' + SONGS[cat.id].length + ' songs in order'));
+    else {
+      const t = span('time', cue.context ? 'Playlist' : fmtTime(cueStart(cue)));
+      if (!cue.context) t.title = 'Starts at ' + fmtTime(cueStart(cue));
+      meta.append(t);
+      const note = cueNote(cue);
+      if (note) { const n = span('note', note); n.title = note; meta.append(n); }
+      if (known && known.explicit) meta.append(explicitBadge());
+    }
 
     const btns = div('btns');
     btns.append(
       btn('Play', cat.key ? 'Fire this cue (key ' + cat.key + ')' : 'Fire this cue', () => fire(cat.id), 'primary'),
       btn('Change', cat.mode === 'list' ? 'Pick the first song' : 'Pick the song for this cue', () => openAssign(cat.id))
     );
-    if (cat.mode === 'single') btns.append(btn('⏱ Mark', "Save the current playback position as this song's start point", () => markPad(cat.id)));
+    if (cat.mode === 'single') {
+      const mk = btn('⏱', "Mark: save where this song is playing now as its start point", () => markPad(cat.id));
+      mk.classList.add('icon'); mk.setAttribute('aria-label', 'Mark start point');
+      btns.append(mk);
+    }
 
-    el.append(label, sub, track, start, btns);
+    el.append(label, sub, track, meta, btns);
+    if (cat.key) { const k = span('kbd', cat.key); k.title = 'Key ' + cat.key; el.append(k); }
     wrap.appendChild(el);
   });
 }
@@ -966,7 +1086,7 @@ function renderPads(){
 function openAssign(id){
   const cat = catOf(id);
   assigningId = id;
-  $('assignTitle').textContent = (cat.mode === 'list' ? 'First song: ' : 'Song for ') + cat.label;
+  $('assignTitle').textContent = (cat.mode === 'list' ? 'First song for ' : 'Song for ') + nice(cat);
   $('assignNote').textContent = cat.sub + '. ' + (cat.note ? cat.note + ' ' : '') +
     (cat.mode === 'list' ? 'This pad plays all ' + SONGS[id].length + ' songs in order, starting with the one you pick.' : '');
   $('assignCard').classList.remove('hidden');
@@ -975,9 +1095,10 @@ function openAssign(id){
   const c = cues[id];
   $('startAt').value = c && !c.key ? (c.start || 0) : 0;
   renderSongList(id);
-  $('assignCard').scrollIntoView({behavior: 'smooth', block: 'start'});
+  document.body.classList.add('sheet-open');
+  $('sheet').scrollTop = 0;
 }
-function closeAssign(){ assigningId = null; $('assignCard').classList.add('hidden'); }
+function closeAssign(){ assigningId = null; $('assignCard').classList.add('hidden'); document.body.classList.remove('sheet-open'); }
 
 function renderSongList(id){
   const box = $('suggestions'); box.innerHTML = '';
@@ -988,8 +1109,9 @@ function renderSongList(id){
     const st = custom ? cueStarts[key] : s.start;
     const known = trackCache[s.t + '|' + s.a];
     const row = div('result' + (current.key === key ? ' current' : ''));
-    const txt = document.createElement('div'); txt.style.flex = '1';
-    const b = document.createElement('b'); b.textContent = s.t + (known && known.explicit ? '  [E]' : '');
+    const txt = div('txt');
+    const b = document.createElement('b'); b.textContent = s.t;
+    if (known && known.explicit) b.append(explicitBadge());
     const sm = document.createElement('small');
     sm.textContent = s.a + ' · ' + s.era + ' · starts ' + fmtTime(st) + (custom ? ' (your mark)' : '') + (s.n ? ' — ' + s.n : '');
     txt.append(b, sm);
@@ -1005,7 +1127,7 @@ function pickSong(id, s){
   store.set('cues2', cues);
   closeAssign();
   renderPads();
-  setStatus(catOf(id).label + ' set to ' + s.t + '.');
+  setStatus(nice(catOf(id)) + ' set to ' + s.t + '.');
 }
 async function previewSong(id, s){
   const t = await findTrack(s.t, s.a);
@@ -1022,7 +1144,7 @@ async function markSong(id, s){
   store.set('cueStarts', cueStarts);
   renderPads();
   renderSongList(id);
-  setStatus(s.t + ' will now start at ' + fmtTime(sec) + ' for ' + catOf(id).label + '.');
+  setStatus(s.t + ' will now start at ' + fmtTime(sec) + ' for ' + nice(catOf(id)) + '.');
 }
 function setPadToSearched(cue){
   if (!assigningId) return;
@@ -1031,7 +1153,7 @@ function setPadToSearched(cue){
   store.set('cues2', cues);
   closeAssign();
   renderPads();
-  setStatus(catOf(id).label + ' set to ' + cue.t + '.');
+  setStatus(nice(catOf(id)) + ' set to ' + cue.t + '.');
 }
 function parseLink(s){
   const m = s.match(/spotify\.com\/(track|playlist|album)\/([A-Za-z0-9]+)/) || s.match(/^spotify:(track|playlist|album):([A-Za-z0-9]+)$/);
@@ -1064,9 +1186,10 @@ async function doSearch(){
       const im = t.album.images[t.album.images.length - 1];
       if (im) img.src = im.url;
       img.alt = '';
-      const txt = document.createElement('div');
+      const txt = div('txt');
       const b = document.createElement('b'); b.textContent = t.name;
-      const s = document.createElement('small'); s.textContent = (t.explicit ? 'Explicit · ' : '') + artists + ' · ' + t.album.name;
+      if (t.explicit) b.append(explicitBadge());
+      const s = document.createElement('small'); s.textContent = artists + ' · ' + t.album.name;
       txt.append(b, s);
       row.append(img, txt);
       row.onclick = () => setPadToSearched({uri: t.uri, t: t.name, a: artists, explicit: !!t.explicit});
@@ -1133,7 +1256,7 @@ function parseSetList(text){
   });
   const kept = cats.filter(c => {
     if (songs[c.id].length) return true;
-    warnings.push(c.label + ' has no songs, so it was left out.');
+    warnings.push(nice(c) + ' has no songs, so it was left out.');
     delete songs[c.id];
     return false;
   });
@@ -1170,7 +1293,7 @@ function checkList(){
   if (!text.trim()) throw new Error('Paste a set list into the box first.');
   const p = parseSetList(text);
   if (!p.cats.length) throw new Error('No songs found. Each category needs a heading line, then one song per line.');
-  $('listPreview').textContent = 'Ready: ' + p.cats.map(c => c.label + ' ' + p.songs[c.id].length + (c.mode === 'list' ? ' (whole list)' : '')).join(' · ') +
+  $('listPreview').textContent = 'Ready: ' + p.cats.map(c => nice(c) + ' ' + p.songs[c.id].length + (c.mode === 'list' ? ' (whole list)' : '')).join(' · ') +
     (p.warnings.length ? '\n' + p.warnings.slice(0, 8).join('\n') + (p.warnings.length > 8 ? '\n…and ' + (p.warnings.length - 8) + ' more.' : '') : '');
   return p;
 }
@@ -1187,6 +1310,7 @@ function updateAuthUI(){
   const on = !!store.get('tokens');
   $('loginCard').classList.toggle('hidden', on);
   ['deviceCard', 'playerCard', 'padsCard'].forEach(id => $(id).classList.toggle('hidden', !on));
+  document.body.classList.toggle('authed', on);
   $('logoutBtn').classList.toggle('hidden', !on);
   $('acct').textContent = on ? 'Connected to Spotify' : '';
   if (!on) closeAssign(); else startPolling();
@@ -1219,6 +1343,16 @@ $('logoColorsBtn').onclick = () => {
 };
 $('themeReset').onclick = () => { theme = null; store.del('theme'); applyTheme(DEFAULT_THEME); setStatus('Default colours restored.'); };
 
+// iOS 27-style glass setting: Clear (more see-through) to Tinted (more solid, easier to read)
+let glass = store.get('glass', 40);
+function applyGlass(v){
+  document.documentElement.style.setProperty('--glass-a', (0.22 + Number(v) / 100 * 0.72).toFixed(2));
+  $('glassSlider').value = v;
+}
+$('glassSlider').addEventListener('input', e => { glass = Number(e.target.value); store.set('glass', glass); applyGlass(glass); });
+$('status').addEventListener('click', () => $('status').classList.add('faded'));
+$('assignCard').addEventListener('click', e => { if (e.target === $('assignCard')) closeAssign(); });
+
 $('exportBtn').onclick = () => { $('listText').value = listToText(); $('listPreview').textContent = ''; setStatus('The current set list is in the box. Your ⏱ marks are included as start times.'); };
 $('checkBtn').onclick = () => run(async () => { checkList(); setStatus('Set list checked. Details are under the box.'); });
 $('applyLocalBtn').onclick = () => run(async () => applyLocal());
@@ -1230,6 +1364,8 @@ $('useBuiltinBtn').onclick = () => {
 };
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && assigningId) return closeAssign();
+  if (assigningId) return;   // no cue shortcuts while choosing a song
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest && e.target.closest('input, select, textarea')) return;
   if (!store.get('tokens')) return;
@@ -1245,6 +1381,7 @@ document.addEventListener('keydown', e => {
 (async function init(){
   store.del('cues'); store.del('songStarts');   // left over from the earlier 6-cue version
   applyTheme(theme || DEFAULT_THEME);
+  applyGlass(glass);
   showLogo(store.get('logo', null) || 'logo.png');
   store.del('sharedList'); store.del('ghToken');   // left over from when set lists could be saved to GitHub
   const local = store.get('localList', null);
