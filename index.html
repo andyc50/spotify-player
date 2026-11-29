@@ -725,33 +725,47 @@ let ignoresStart = store.get('ignoresStart', {});   // per device: true / false 
 const devParam = () => deviceId ? 'device_id=' + encodeURIComponent(deviceId) : '';
 const setVolume = v => api('/me/player/volume?volume_percent=' + Math.round(v) + '&' + devParam(), {method: 'PUT'});
 
+const seekTo = ms => api('/me/player/seek?position_ms=' + Math.round(ms) + '&' + devParam(), {method: 'PUT'});
+// Returns {cannotMute: true} when this device skipped its start time and Spotify wouldn't let the page mute it.
 async function playItem(item, extra = {}){
   needDevice();
   const body = item.context ? {context_uri: item.context, ...extra} : {uris: item.uris || [item.uri], ...extra};
   const target = extra.position_ms || 0;
-  let restoreVol = null;
-  if (target > 0 && ignoresStart[deviceId] !== false) {
+  const known = ignoresStart[deviceId];   // true: ignores start times, false: honours them, undefined: not yet known
+  let restoreVol = null, jumped = false;
+  if (target > 0 && known !== false) {
     try {
       const s = await api('/me/player');
       const dv = s && s.device;
       if (dv && dv.id === deviceId && dv.supports_volume !== false && typeof dv.volume_percent === 'number' && dv.volume_percent > 0) {
         await setVolume(0);
         restoreVol = dv.volume_percent;
+        await waitForVolume(0);
       }
     } catch (e) { /* carry on without muting */ }
   }
   try {
     await api('/me/player/play' + devQS(), {method: 'PUT', body: JSON.stringify(body)});
     if (target > 0) {
+      if (known === true) { try { await seekTo(target); } catch (e) {} }   // jump straight away on a device known to skip start times
       const firstUri = item.uris ? item.uris[0] : (item.uri || (extra.offset && extra.offset.uri) || null);
-      const neededJump = await ensurePosition(firstUri, target);
+      const neededJump = await ensurePosition(firstUri, target, known === true);
+      jumped = neededJump === true;
       if (neededJump !== null) { ignoresStart[deviceId] = neededJump; store.set('ignoresStart', ignoresStart); }
     }
   } finally {
-    if (restoreVol !== null) await restoreVolume(restoreVol);
+    if (restoreVol !== null) { await sleep(300); await restoreVolume(restoreVol); }
   }
   setTimeout(pollState, 700);
+  return {cannotMute: jumped && restoreVol === null};
 }
+async function waitForVolume(v){
+  for (let i = 0; i < 6; i++) {
+    try { const s = await api('/me/player'); if (s && s.device && s.device.volume_percent === v) return; } catch (e) {}
+    await sleep(120);
+  }
+}
+const muteNote = r => r && r.cannotMute ? ' Spotify won\'t let the page turn this device\'s volume down, so the start may be heard for a moment.' : '';
 async function restoreVolume(v){
   for (let i = 0; i < 3; i++) {
     try { await setVolume(v); return; } catch (e) { await sleep(300); }
@@ -759,8 +773,9 @@ async function restoreVolume(v){
   throw new Error('Spotify did not turn the volume back up. Set the volume in the Spotify app.');
 }
 // Returns true if a jump was needed, false if the song started in the right place, null if unknown.
-async function ensurePosition(uri, target){
-  const seek = () => api('/me/player/seek?position_ms=' + Math.round(target) + '&' + devParam(), {method: 'PUT'});
+// alreadyJumped: the page sent the jump right after "play" because this device is known to skip start times.
+async function ensurePosition(uri, target, alreadyJumped){
+  const seek = () => seekTo(target);
   for (let i = 0; i < 20; i++) {
     if (i) await sleep(150);
     let s = null;
@@ -768,7 +783,7 @@ async function ensurePosition(uri, target){
     if (!s || !s.item) continue;
     const linked = s.item.linked_from && s.item.linked_from.uri;
     if (uri && s.item.uri !== uri && linked !== uri) continue;   // the new song hasn't started yet
-    if ((s.progress_ms || 0) >= target - 1500) return false;
+    if ((s.progress_ms || 0) >= target - 1500) return alreadyJumped ? true : false;
     await seek();
     for (let j = 0; j < 8; j++) {                                 // wait for the jump before unmuting
       await sleep(150);
@@ -892,8 +907,8 @@ async function fire(id){
       setStatus(cat.label + ': playing ' + uris.length + ' songs in order, starting with ' + cue.t + '.');
     } else {
       const uri = cue.uri || (await findTrack(cue.t, cue.a)).uri;
-      await playItem({uri}, extra);
-      setStatus('Playing ' + cue.t + (st ? ' from ' + fmtTime(st) : '') + '.');
+      const r = await playItem({uri}, extra);
+      setStatus('Playing ' + cue.t + (st ? ' from ' + fmtTime(st) : '') + '.' + muteNote(r));
     }
     renderPads();
   });
@@ -1006,9 +1021,9 @@ async function previewSong(id, s){
   const t = await findTrack(s.t, s.a);
   const key = sKey(id, s);
   const st = cueStarts[key] !== undefined ? cueStarts[key] : s.start;
-  await playItem({uri: t.uri}, st ? {position_ms: st * 1000} : {});
+  const r = await playItem({uri: t.uri}, st ? {position_ms: st * 1000} : {});
   renderSongList(id);
-  setStatus('Previewing ' + t.name + (t.explicit ? ' (explicit)' : '') + '. Click the song name to use it.');
+  setStatus('Previewing ' + t.name + (t.explicit ? ' (explicit)' : '') + '. Click the song name to use it.' + muteNote(r));
 }
 async function markSong(id, s){
   const t = await findTrack(s.t, s.a);
